@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="orange">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bamba Dione — Développeur Full-Stack & Concepteur Logiciel | ODC Sonatel</title>
+  
+  <!-- Meta SEO -->
+  <meta name="description" content="Portfolio officiel de Bamba Dione, Développeur Full-Stack & Concepteur Logiciel (Orange Digital Center • Sonatel Academy). Spécialiste Laravel 11, Clean Architecture, APIs REST et Docker.">
+  <meta name="keywords" content="Bamba Dione, Ahmadoul Khadim Dione, Développeur Full-Stack, Laravel, PHP, Dakar, Sénégal, Orange Digital Center, Sonatel Academy, Clean Architecture, SunuGox">
+  <meta name="author" content="Bamba Dione">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bamba Dione — Développeur Full-Stack & Concepteur Logiciel">
+  <meta property="og:description" content="Portfolio d'ingénierie logicielle : Laravel 11, Clean Architecture, DDD, Docker et écosystème web moderne.">
+  <meta property="og:image" content="assets/bamba.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 Free Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print-cv.css">
+</head>
+<body>
+
+  <!-- Canvas de constellations interactives -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Lueurs d'ambiance d'arrière-plan -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Barre de Navigation -->
+  <header class="navbar" id="mainNavbar">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo">
+        <span class="logo-bracket">&lt;</span>Bamba<span class="logo-bracket">.dev /&gt;</span>
+        <span class="logo-dot"></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#hero" class="nav-link active">Accueil</a></li>
+          <li><a href="#about" class="nav-link">À propos</a></li>
+          <li><a href="#skills" class="nav-link">Compétences</a></li>
+          <li><a href="#projects" class="nav-link">Projets</a></li>
+          <li><a href="#terminal" class="nav-link">Terminal</a></li>
+          <li><a href="#experience" class="nav-link">Parcours</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- SFX Sound Toggle -->
+        <button class="icon-btn" id="soundToggleBtn" aria-label="Activer/Couper les effets sonores">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+
+        <!-- Thème Sélecteur -->
+        <div class="theme-dropdown">
+          <button class="icon-btn" id="themeToggleBtn" aria-label="Changer de thème visuel">
+            <i class="fa-solid fa-palette"></i>
+          </button>
+          <div class="theme-menu" id="themeMenu">
+            <button class="theme-opt" data-theme="orange">
+              <span class="color-dot" style="background:#ff7900"></span> Sonatel Orange
+            </button>
+            <button class="theme-opt" data-theme="emerald">
+              <span class="color-dot" style="background:#10b981"></span> Cyber Émeraude
+            </button>
+            <button class="theme-opt" data-theme="cyan">
+              <span class="color-dot" style="background:#06b6d4"></span> Bleu Électrique
+            </button>
+            <button class="theme-opt" data-theme="purple">
+              <span class="color-dot" style="background:#a855f7"></span> Néo Violet
+            </button>
+          </div>
+        </div>
+
+        <!-- Bouton CV Modal -->
+        <button class="btn btn-outline btn-sm" id="openResumeBtn">
+          <i class="fa-solid fa-file-invoice"></i> Mon CV
+        </button>
+
+        <!-- CTA Direct -->
+        <a href="#contact" class="btn btn-primary btn-sm">
+          Discuter <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Ouvrir le menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge-wrap">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Disponible pour opportunités • Dakar, Sénégal 🇸🇳</span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          Bonjour, je suis <br>
+          <span class="text-gradient">Bamba Dione</span>
+        </h1>
+
+        <div class="hero-subtitle">
+          <i class="fa-solid fa-terminal text-orange"></i>
+          <span id="typewriterText">Développeur Full-Stack</span>
+          <span class="cursor-blink">_</span>
+        </div>
+
+        <p class="hero-desc">
+          Artisan logiciel façonné à <strong>Orange Digital Center • Sonatel Academy (Promo 8)</strong>. 
+          Je conçois des applications web robustes, pérennes et hautement performantes, fondées sur la 
+          <strong>Clean Architecture</strong>, le respect strict des <strong>invariants métier</strong>, 
+          l'écosystème <strong>Laravel 11</strong> et les technologies cloud contemporaines.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-rocket"></i> Explorer mes Projets
+          </a>
+          <a href="#terminal" class="btn btn-secondary">
+            <i class="fa-solid fa-code"></i> Lancer Bamba Shell
+          </a>
+          <a href="mailto:bamba18dione@gmail.com" class="btn btn-outline" id="quickEmailBtn">
+            <i class="fa-solid fa-envelope"></i> bamba18dione@gmail.com
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-num">15<span class="stat-plus">+</span></div>
+            <div class="stat-label">Projets Conçus</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">ODC<span class="stat-plus"> P8</span></div>
+            <div class="stat-label">Sonatel Academy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100<span class="stat-plus">%</span></div>
+            <div class="stat-label">Qualité & Tests (CI/CD)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photographie et Halo Holographique -->
+      <div class="hero-visual">
+        <div class="photo-halo tilt-card">
+          <div class="photo-inner">
+            <img src="assets/bamba.jpg" alt="Bamba Dione - Développeur Full-Stack Orange Digital Center Sonatel" class="profile-img">
+            <div class="photo-overlay-badge">
+              <span class="photo-badge-title">Bamba Dione</span>
+              <span class="photo-badge-sub">
+                <i class="fa-solid fa-building-shield"></i> Orange Digital Center • Sonatel
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges flottants interactifs -->
+        <div class="floating-badge fb-1">
+          <i class="fa-brands fa-laravel" style="color: #f55247;"></i>
+          <span>Laravel 11 & DDD</span>
+        </div>
+        <div class="floating-badge fb-2">
+          <i class="fa-brands fa-php" style="color: #8892be;"></i>
+          <span>PHP 8.3 & Invariants</span>
+        </div>
+        <div class="floating-badge fb-3">
+          <i class="fa-brands fa-docker" style="color: #2496ed;"></i>
+          <span>Docker & DevOps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION À PROPOS & VISION
+       ========================================================================== */ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-user-astronaut"></i> Profil & Identité</span>
+        <h2 class="section-title">L'Art de Concevoir un Logiciel Robuste</h2>
+        <p class="section-subtitle">
+          De l'immersion intensive à Sonatel Academy aux systèmes d'information d'envergure.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Je suis <strong>Bamba Dione</strong> (Ahmadoul Khadim), développeur full-stack sénégalais passionné par l'architecture logicielle, les bases de données relationnelles et la création de produits technologiques à fort impact humain et économique.
+          </p>
+          <p>
+            Formé au cœur du prestigieux pôle d'innovation <strong>Orange Digital Center (Sonatel Academy - Promotion 8)</strong>, j'ai développé une rigueur d'ingénierie sans compromis : séparation nette des responsabilités, modélisation de domaines complexes, tests automatisés de bout en bout et conteneurisation DevOps.
+          </p>
+
+          <div class="highlight-box">
+            <p>
+              « Un code bien écrit n'est pas seulement un code qui fonctionne : c'est un code qui protège ses invariants métier, qui résiste à l'imprévu et qui évolue avec élégance au fil des années. »
+            </p>
+          </div>
+
+          <p>
+            Mes réalisations couvrent la <strong>Civic Tech</strong> avec <em>SunuGox (Signal City Sénégal)</em>, les plateformes de <strong>Fintech solidaire</strong> avec <em>KaaY NaTT</em>, ainsi que des moteurs avancés de réservation universitaire et des architectures conteneurisées avec Docker et CI/CD.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card tilt-card">
+            <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="value-title">Invariants Métier</h3>
+            <p class="value-desc">
+              Protection rigoureuse de la logique applicative par des Form Requests étanches, des DTOs typés et des transactions atomiques.
+            </p>
+          </div>
+
+          <div class="value-card tilt-card">
+            <div class="value-icon"><i class="fa-solid fa-cubes"></i></div>
+            <h3 class="value-title">Clean Architecture</h3>
+            <p class="value-desc">
+              Découplage strict entre la couche HTTP, le domaine métier et la persistance des données pour une maintenabilité pérenne.
+            </p>
+          </div>
+
+          <div class="value-card tilt-card">
+            <div class="value-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
+            <h3 class="value-title">Culture Test & CI/CD</h3>
+            <p class="value-desc">
+              Suites de tests unitaires et d'intégration avec PHPUnit, analyse statique rigoureuse via PHPStan et pipelines GitLab CI/CD automatisés.
+            </p>
+          </div>
+
+          <div class="value-card tilt-card">
+            <div class="value-icon"><i class="fa-solid fa-globe-africa"></i></div>
+            <h3 class="value-title">Impact Numérique</h3>
+            <p class="value-desc">
+              Engagé pour l'essor de solutions concrètes répondant aux besoins citoyens, de transport et d'inclusion financière au Sénégal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION MATRICE DES COMPÉTENCES
+       ========================================================================== -->
+  <section class="section" id="skills" style="background: rgba(10, 14, 23, 0.45);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-layer-group"></i> Matrice Technique</span>
+        <h2 class="section-title">Compétences & Stack Maîtrisée</h2>
+        <p class="section-subtitle">
+          Un panel complet de technologies modernes éprouvées en production et projets réels.
+        </p>
+      </div>
+
+      <div class="skills-filter-nav">
+        <button class="skill-filter-btn active" data-filter="all">Toutes les compétences</button>
+        <button class="skill-filter-btn" data-filter="backend">Backend & Architecture</button>
+        <button class="skill-filter-btn" data-filter="frontend">Frontend & Interfaces</button>
+        <button class="skill-filter-btn" data-filter="database">Bases de Données</button>
+        <button class="skill-filter-btn" data-filter="devops">DevOps & Qualité</button>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Laravel -->
+        <div class="skill-card tilt-card" data-category="backend">
+          <div class="skill-header">
+            <div class="skill-info">
+              <div class="skill-icon-wrap"><i class="fa-brands fa-laravel" style="color: #f55247;"></i></div>
+              <div>
+                <h4 class="skill-name">Laravel 11+</h4>
+                <span class="skill-category-badge">Framework Phare</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">
+            Form Requests, Eloquent Events, Policies, Queues asynchrones, Notifications multi-canaux, Traits sur-mesure (ULID).
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">Eloquent</span>
+            <span class="skill-tag">Queues</span>
+            <span class="skill-tag">Blade</span>
+            <span class="skill-tag">Middlewares</span>
+          </div>
+        </div>
+
+        <!-- PHP 8.3 & Clean Code -->
+        <div class="skill-card tilt-card" data-category="backend">
+          <div class="skill-header">
+            <div class="skill-info">
+              <div class="skill-icon-wrap"><i class="fa-brands fa-php" style="color: #777bb4;"></i></div>
+              <div>
+                <h4 class="skill-name">PHP 8.3 & Clean Code</h4>
+                <span class="skill-category-badge">Langage & Conception</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">
+            Typage strict, POO avancée, Enums, DTOs, Handlers de domaine, PHP-DI, FastRoute, Respect/Validation.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">PHP 8.3</span>
+            <span class="skill-tag">DTO Pattern</span>
+            <span class="skill-tag">Enums</span>
+            <span class="skill-tag">PSR-4</span>
+          </div>
+        </div>
+
+        <!-- Node.js & Express -->
+        <div class="skill-card tilt-card" data-category="backend">
+          <div class="skill-header">
+            <div class="skill-info">
+              <div class="skill-icon-wrap"><i class="fa-brands fa-node-js" style="color: #68a063;"></i></div>
+              <div>
+                <h4 class="skill-name">Node.js & Express</h4>
+                <span class="skill-category-badge">Backend Javascript</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">
+            APIs REST légères, scripts asynchrones, manipulation de flux JSON, architectures orientées services.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">Express.js</span>
+            <span class="skill-tag">Async/Await</span>
+            <span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">NPM</span>
+          </div>
+        </div>
+
+        <!-- PostgreSQL & MySQL -->
+        <div class="skill-card tilt-card" data-category="database">
+          <div class="skill-header">
+            <div class="skill-info">
+              <div class="skill-icon-wrap"><i class="fa-solid fa-database" style="color: #336791;"></i></div>
+              <div>
+                <h4 class="skill-name">PostgreSQL & MySQL</h4>
+                <span class="skill-category-badge">Persistance</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">
+            Modélisation relationnelle, indexation B-Tree, contraintes de clés, verrous transactionnels et requêtes d'intersection temporelle.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">Transactions</span>
+            <span class="skill-tag">Index B-Tree</span>
+            <span class="skill-tag">ULID</span>
+            <span class="skill-tag">Capsule</span>
+          </div>
+        </div>
+
+        <!-- Docker & DevOps -->
+        <div class="skill-card tilt-card" data-category="devops">
+          <div class="skill-header">
+            <div class="skill-info">
+              <div class="skill-icon-wrap"><i class="fa-brands fa-docker" style="color: #2496ed;"></i></div>
+              <div>
+                <h4 class="skill-name">Docker & Conteneurs</h4>
+                <span class="skill-category-badge">Infrastructure</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">
+            Multi-stage Dockerfiles, Docker Compose multi-services (PHP-FPM, Nginx, Base de données), isolation des environnements.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">Dockerfile</span>
+            <span class="skill-tag">Compose</span>
+            <span class="skill-tag">Nginx</span>
+            <span class="skill-tag">Linux</span>
+          </div>
+        </div>
+
+        <!-- Tests Automatisés & Qualité -->
+        <div class="skill-card tilt-card" data-category="devops">
+          <div class="skill-header">
+            <div class="skill-info">
+              <div class="skill-icon-wrap"><i class="fa-solid fa-circle-check" style="color: #10b981;"></i></div>
+              <div>
+                <h4 class="skill-name">PHPUnit & Qualité</h4>
+                <span class="skill-category-badge">Rigueur & Robustesse</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">
+            Tests Unitaires et Feature approfondis, assertions de requêtes HTTP, PHPStan (analyse statique niveau supérieur), Laravel Pint.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">PHPUnit</span>
+            <span class="skill-tag">PHPStan</span>
+            <span class="skill-tag">Laravel Pint</span>
+            <span class="skill-tag">GitLab CI</span>
+          </div>
+        </div>
+
+        <!-- JavaScript ES6+ & SPA -->
+        <div class="skill-card tilt-card" data-category="frontend">
+          <div class="skill-header">
+            <div class="skill-info">
+              <div class="skill-icon-wrap"><i class="fa-brands fa-js" style="color: #f7df1e;"></i></div>
+              <div>
+                <h4 class="skill-name">JavaScript ES6+ & SPA</h4>
+                <span class="skill-category-badge">Frontend Dynamique</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">
+            Architecture Single Page, manipulation réactive du DOM, Fetch API, intégration de Canvas WebGL, animations haptiques.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">ES6 Modules</span>
+            <span class="skill-tag">SPA</span>
+            <span class="skill-tag">Canvas API</span>
+            <span class="skill-tag">Web Audio</span>
+          </div>
+        </div>
+
+        <!-- UI & Modern CSS -->
+        <div class="skill-card tilt-card" data-category="frontend">
+          <div class="skill-header">
+            <div class="skill-info">
+              <div class="skill-icon-wrap"><i class="fa-brands fa-css3-alt" style="color: #264de4;"></i></div>
+              <div>
+                <h4 class="skill-name">CSS3, Tailwind & UI/UX</h4>
+                <span class="skill-category-badge">Design System</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">
+            Glassmorphism, Flexbox, Grid, variables CSS dynamiques, micro-interactions soignées, accessibilité et adaptabilité mobile totale.
+          </p>
+          <div class="skill-tags">
+            <span class="skill-tag">Glassmorphism</span>
+            <span class="skill-tag">Responsive</span>
+            <span class="skill-tag">Tailwind</span>
+            <span class="skill-tag">Keyframes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION PROJETS PHARES (SHOWCASE)
+       ========================================================================== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-laptop-code"></i> Réalisations Majeures</span>
+        <h2 class="section-title">Projets d'Ingénierie & d'Impact</h2>
+        <p class="section-subtitle">
+          Découvrez une sélection de systèmes logiciels conçus et déployés avec rigueur architecturale.
+        </p>
+      </div>
+
+      <div class="projects-filter-nav">
+        <button class="project-filter-btn active" data-filter="all">Tous les projets</button>
+        <button class="project-filter-btn" data-filter="civic">Civic Tech & Smart City</button>
+        <button class="project-filter-btn" data-filter="arch">Clean Architecture & Laravel</button>
+        <button class="project-filter-btn" data-filter="fintech">Fintech & Épargne</button>
+        <button class="project-filter-btn" data-filter="devops">DevOps & Cloud</button>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Projet 1 : SunuGox -->
+        <article class="project-card tilt-card" data-category="civic">
+          <div class="project-banner">
+            <span class="banner-badge">🇸🇳 Civic Tech • République du Sénégal</span>
+            <div class="banner-icon-center"><i class="fa-solid fa-city"></i></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">
+              SunuGox • Signal City
+              <span class="text-orange" style="font-size: 0.9rem;"><i class="fa-solid fa-certificate"></i></span>
+            </h3>
+            <p class="project-desc">
+              Dispositif citoyen et de gouvernance municipale unifiée pour la République du Sénégal. Plateforme collaborative permettant le signalement géolocalisé des défaillances urbaines et le pilotage des services techniques municipaux à Dakar.
+            </p>
+            <ul class="project-features">
+              <li><i class="fa-solid fa-check"></i> Espaces dédiés : Citoyen, Agent terrain, Administration</li>
+              <li><i class="fa-solid fa-check"></i> Gestion de voirie, éclairage public, salubrité et objets trouvés</li>
+              <li><i class="fa-solid fa-check"></i> Suivi en temps réel avec workflows d'intervention municipale</li>
+            </ul>
+            <div class="project-tech-stack">
+              <span class="tech-pill">Laravel 11</span>
+              <span class="tech-pill">Blade</span>
+              <span class="tech-pill">MySQL</span>
+              <span class="tech-pill">JavaScript ES6+</span>
+              <span class="tech-pill">Design System</span>
+            </div>
+            <div class="project-footer">
+              <button class="btn-view-details" data-project="sunugox">
+                <span>Détails & Architecture</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <a href="https://github.com/bamba18dione-svg" target="_blank" class="icon-btn" aria-label="Voir le code">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Projet 2 : UnivRooms Enterprise -->
+        <article class="project-card tilt-card" data-category="arch">
+          <div class="project-banner">
+            <span class="banner-badge">🏛️ Clean Architecture • ODC Lab</span>
+            <div class="banner-icon-center"><i class="fa-solid fa-door-open"></i></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">
+              UnivRooms Enterprise
+              <span class="text-cyan" style="font-size: 0.9rem;"><i class="fa-solid fa-shield-halved"></i></span>
+            </h3>
+            <p class="project-desc">
+              Moteur de gestion des réservations de salles universitaires fondé sur les standards stricts du Clean Code : isolation HTTP/Domaine, Form Requests, gestion d'invariants temporels sans chevauchement et notifications asynchrones.
+            </p>
+            <ul class="project-features">
+              <li><i class="fa-solid fa-check"></i> Identifiants chaînes sécurisés via ULID (Trait <code>HasCustomStringId</code>)</li>
+              <li><i class="fa-solid fa-check"></i> Soft Delete métier <code>remove()</code> libérant immédiatement le créneau</li>
+              <li><i class="fa-solid fa-check"></i> Notifications asynchrones en queue : WhatsApp API, SMS et Mail</li>
+              <li><i class="fa-solid fa-check"></i> 100% de couverture de tests PHPUnit automatisés (127 assertions)</li>
+            </ul>
+            <div class="project-tech-stack">
+              <span class="tech-pill">Laravel 11</span>
+              <span class="tech-pill">PHP 8.3</span>
+              <span class="tech-pill">ULID</span>
+              <span class="tech-pill">Queues Workers</span>
+              <span class="tech-pill">PHPUnit</span>
+              <span class="tech-pill">GitLab CI</span>
+            </div>
+            <div class="project-footer">
+              <button class="btn-view-details" data-project="univrooms">
+                <span>Détails & Architecture</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <a href="https://github.com/bamba18dione-svg" target="_blank" class="icon-btn" aria-label="Voir le code">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Projet 3 : KaaY NaTT -->
+        <article class="project-card tilt-card" data-category="fintech">
+          <div class="project-banner">
+            <span class="banner-badge">💰 Fintech Solidaire • Tontine 2.0</span>
+            <div class="banner-icon-center"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">
+              KaaY NaTT (Tontine)
+              <span class="text-emerald" style="font-size: 0.9rem;"><i class="fa-solid fa-coins"></i></span>
+            </h3>
+            <p class="project-desc">
+              Solution digitale et ergonomique de gestion de tontines communautaires. Remplace les cahiers manuels par un portail interactif calculant les tours de passage, les pénalités de retard et délivrant des reçus de cotisation certifiés.
+            </p>
+            <ul class="project-features">
+              <li><i class="fa-solid fa-check"></i> Interface Single Page (SPA) rapide et accessible</li>
+              <li><i class="fa-solid fa-check"></i> Gestion des membres, échéancier de versement et tirages au sort</li>
+              <li><i class="fa-solid fa-check"></i> Calcul automatisé des pénalités et export de bilan financier JSON</li>
+            </ul>
+            <div class="project-tech-stack">
+              <span class="tech-pill">JavaScript SPA</span>
+              <span class="tech-pill">REST API</span>
+              <span class="tech-pill">JSON Server</span>
+              <span class="tech-pill">CSS3 / Grid</span>
+            </div>
+            <div class="project-footer">
+              <button class="btn-view-details" data-project="kaaynatt">
+                <span>Détails & Architecture</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <a href="https://github.com/bamba18dione-svg/Tontine" target="_blank" class="icon-btn" aria-label="Voir le code">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Projet 4 : Managor Pro -->
+        <article class="project-card tilt-card" data-category="arch">
+          <div class="project-banner">
+            <span class="banner-badge">📊 ERP & Gestion de Caisse</span>
+            <div class="banner-icon-center"><i class="fa-solid fa-boxes-stacked"></i></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">
+              Managor Pro & POS
+              <span class="text-purple" style="font-size: 0.9rem;"><i class="fa-solid fa-cash-register"></i></span>
+            </h3>
+            <p class="project-desc">
+              Système de gestion commerciale, stocks critiques et point de vente (Fast-Food & Store). Modélisation relationnelle rigoureuse sous PostgreSQL avec contrôle des transactions pour prévenir les ruptures de stock.
+            </p>
+            <ul class="project-features">
+              <li><i class="fa-solid fa-check"></i> Architecture MVC modulaire en PHP Orienté Objet</li>
+              <li><i class="fa-solid fa-check"></i> Gestion des lignes de vente, facturation et approvisionnement</li>
+              <li><i class="fa-solid fa-check"></i> Alertes automatiques de seuils de réapprovisionnement</li>
+            </ul>
+            <div class="project-tech-stack">
+              <span class="tech-pill">PHP OO</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">Architecture MVC</span>
+              <span class="tech-pill">SQL Transactions</span>
+            </div>
+            <div class="project-footer">
+              <button class="btn-view-details" data-project="managor">
+                <span>Détails & Architecture</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <a href="https://github.com/bamba18dione-svg" target="_blank" class="icon-btn" aria-label="Voir le code">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Projet 5 : DevOps Microservices Docker Lab -->
+        <article class="project-card tilt-card" data-category="devops">
+          <div class="project-banner">
+            <span class="banner-badge">🐳 Infrastructure & Cloud</span>
+            <div class="banner-icon-center"><i class="fa-brands fa-docker"></i></div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">
+              DevOps & Docker Lab
+              <span class="text-cyan" style="font-size: 0.9rem;"><i class="fa-solid fa-server"></i></span>
+            </h3>
+            <p class="project-desc">
+              Atelier d'industrialisation et de conteneurisation d'applications web. Création de pipelines d'intégration continue et déploiement d'architectures multi-services légères, isolées et prêtes pour la production.
+            </p>
+            <ul class="project-features">
+              <li><i class="fa-solid fa-check"></i> Dockerfiles optimisés multi-stage (PHP-FPM, Node.js)</li>
+              <li><i class="fa-solid fa-check"></i> Orchestration Docker Compose avec reverse-proxy Nginx</li>
+              <li><i class="fa-solid fa-check"></i> Automatisation CI/CD sur GitLab avec linting et tests d'intégrité</li>
+            </ul>
+            <div class="project-tech-stack">
+              <span class="tech-pill">Docker</span>
+              <span class="tech-pill">Docker Compose</span>
+              <span class="tech-pill">Nginx</span>
+              <span class="tech-pill">GitLab CI/CD</span>
+            </div>
+            <div class="project-footer">
+              <button class="btn-view-details" data-project="dockerlab">
+                <span>Détails & Architecture</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <a href="https://github.com/bamba18dione-svg" target="_blank" class="icon-btn" aria-label="Voir le code">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION TERMINAL INTERACTIF : BAMBA SHELL v2.6
+       ========================================================================== -->
+  <section class="section" id="terminal" style="background: rgba(8, 11, 18, 0.7);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-terminal"></i> Console Développeur</span>
+        <h2 class="section-title">Bamba Shell v2.6</h2>
+        <p class="section-subtitle">
+          Testez directement mon terminal interactif dans votre navigateur. Tapez vos commandes comme un véritable ingénieur système !
+        </p>
+      </div>
+
+      <div class="terminal-wrapper" id="terminalContainer">
+        <div class="terminal-header">
+          <div class="terminal-controls">
+            <span class="control-dot dot-red"></span>
+            <span class="control-dot dot-yellow"></span>
+            <span class="control-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <i class="fa-solid fa-cube"></i> bamba@odc-senegal:~ (bash)
+          </div>
+          <div class="terminal-actions-top">
+            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('help')">help</button>
+            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('skills')">skills</button>
+            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('projects')">projects</button>
+            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('sudo hire')">sudo hire</button>
+            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('clear')">clear</button>
+          </div>
+        </div>
+
+        <div class="terminal-body" id="terminalBody">
+          <div id="terminalOutput"></div>
+          
+          <div class="terminal-input-row">
+            <span class="term-prompt">bamba@odc-senegal:~$</span>
+            <input type="text" id="terminalCliInput" class="term-cli-input" autocomplete="off" spellcheck="false" placeholder="Tapez une commande (ex: help, about, skills, cv, sudo hire)..." autofocus>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION PARCOURS & EXPÉRIENCE
+       ========================================================================== -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-timeline"></i> Trajectoire</span>
+        <h2 class="section-title">Parcours & Immersion Professionnelle</h2>
+        <p class="section-subtitle">
+          Une formation de haut niveau couplée à la réalisation continue de projets complexes.
+        </p>
+      </div>
+
+      <div class="timeline-wrap">
+
+        <!-- ODC Sonatel Academy -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card tilt-card">
+            <span class="timeline-badge">2026 — En cours</span>
+            <h3 class="timeline-role">Développeur Full-Stack & Concepteur Logiciel</h3>
+            <h4 class="timeline-org">Orange Digital Center • Sonatel Academy (Cohorte P8) — Dakar, Sénégal</h4>
+            <p class="timeline-desc">
+              Immersion intensive dans les méthodologies et standards internationaux de génie logiciel. Spécialisation poussée sur Laravel 11, Clean Architecture, Domain-Driven Design (DDD), validation d'invariants, intégration continue GitLab CI/CD, conteneurisation Docker et gestion de projets agiles sous la supervision des coachs et experts Sonatel.
+            </p>
+          </div>
+        </div>
+
+        <!-- Projets Civiques & Collectivités -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card tilt-card">
+            <span class="timeline-badge">2026</span>
+            <h3 class="timeline-role">Lead Développeur — SunuGox (Signal City Sénégal)</h3>
+            <h4 class="timeline-org">Projet Citoyen & Gouvernance Municipale — Dakar</h4>
+            <p class="timeline-desc">
+              Conception intégrale de la plateforme de signalement urbain citoyen pour la région de Dakar. Élaboration du schéma relationnel, développement des interfaces Blade, mise en place des 3 dashboards (citoyen, agent, admin) et intégration de la cartographie.
+            </p>
+          </div>
+        </div>
+
+        <!-- Réalisations Systèmes & Entreprise -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card tilt-card">
+            <span class="timeline-badge">2025 — 2026</span>
+            <h3 class="timeline-role">Conception d'Architectures & Systèmes d'Information</h3>
+            <h4 class="timeline-org">Applications de Gestion, Fintech & Commerce</h4>
+            <p class="timeline-desc">
+              Développement de la plateforme KaaY NaTT (tontine digitale), du système ERP Managor Pro sous PostgreSQL, du projet AutoLoc (location de voitures) et de multiples solutions web orientées performance et robustesse.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION CONTACT & COLLABORATION
+       ========================================================================== -->
+  <section class="section" id="contact" style="background: rgba(10, 14, 23, 0.55);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Prise de Contact</span>
+        <h2 class="section-title">Concrétisons Vos Projets Ensemble</h2>
+        <p class="section-subtitle">
+          Vous recherchez un développeur rigoureux pour renforcer votre équipe ou bâtir une architecture fiable ? Contactez-moi directement.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Informations directes -->
+        <div class="contact-cards-stack">
+          <!-- Email -->
+          <div class="contact-card">
+            <div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div>
+            <div style="flex-grow: 1;">
+              <div class="contact-label">Adresse Électronique</div>
+              <div class="contact-val">bamba18dione@gmail.com</div>
+            </div>
+            <button class="icon-btn" id="copyEmailBtn" title="Copier l'email">
+              <i class="fa-solid fa-copy"></i>
+            </button>
+          </div>
+
+          <!-- GitHub -->
+          <a href="https://github.com/bamba18dione-svg" target="_blank" class="contact-card">
+            <div class="contact-icon-box"><i class="fa-brands fa-github"></i></div>
+            <div style="flex-grow: 1;">
+              <div class="contact-label">GitHub Professionnel</div>
+              <div class="contact-val">github.com/bamba18dione-svg</div>
+            </div>
+            <div style="color: var(--text-muted);"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+
+          <!-- Localisation & Fuseau Horaire -->
+          <div class="contact-card">
+            <div class="contact-icon-box"><i class="fa-solid fa-location-dot"></i></div>
+            <div style="flex-grow: 1;">
+              <div class="contact-label">Localisation & Fuseau</div>
+              <div class="contact-val">Dakar, Sénégal 🇸🇳</div>
+              <div style="font-size: 0.8rem; color: var(--primary); font-family: var(--font-mono); margin-top: 0.2rem;">
+                <i class="fa-regular fa-clock"></i> Heure locale : <span id="dakarClock">00:00:00 GMT</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ODC Sonatel Badge -->
+          <div class="contact-card" style="border-color: rgba(var(--primary-rgb), 0.4);">
+            <div class="contact-icon-box" style="background: rgba(var(--primary-rgb), 0.2);"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="contact-label">Affiliation Institutionnelle</div>
+              <div class="contact-val">Orange Digital Center • Sonatel Academy</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.15rem;">Promotion 8 — Développeur Full-Stack</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire de contact dynamique -->
+        <div class="contact-form-card">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="c_name" class="form-label">Votre Nom / Entreprise *</label>
+              <input type="text" id="c_name" class="form-control" placeholder="Ex: Fatou Ndiaye / Entreprise Tech" required>
+            </div>
+
+            <div class="form-group">
+              <label for="c_email" class="form-label">Votre Email Professionnel *</label>
+              <input type="email" id="c_email" class="form-control" placeholder="nom@entreprise.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="c_subject" class="form-label">Objet de la collaboration *</label>
+              <select id="c_subject" class="form-control" required>
+                <option value="Proposition de poste / Recrutement">Proposition de poste / Recrutement CDI / CDD</option>
+                <option value="Projet Freelance & Développement">Projet Freelance & Développement sur-mesure</option>
+                <option value="Partenariat Technique & Innovation">Partenariat Technique & Innovation</option>
+                <option value="Autre demande">Autre opportunité</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="c_message" class="form-label">Message détaillé *</label>
+              <textarea id="c_message" class="form-control" placeholder="Décrivez votre besoin, les technologies ou les objectifs du projet..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Envoyer le Message Direct
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MODALE : DÉTAILS DU PROJET (Deep-Dive Technique)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i id="modalProjectIcon" class="fa-solid fa-cube text-orange"></i>
+          <span id="modalProjectTitle">Titre du Projet</span>
+          <span class="banner-badge" id="modalProjectBadge" style="position:static; margin-left: 0.75rem;">Badge</span>
+        </div>
+        <button class="modal-close-btn" aria-label="Fermer la boîte de dialogue">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <h4 style="color: #fff; margin-bottom: 0.5rem; font-size: 1.1rem;">Aperçu Global</h4>
+        <p id="modalProjectSummary" style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;"></p>
+
+        <h4 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1rem;">Défi Technique & Problématique Résolue</h4>
+        <p id="modalProjectProblem" style="color: var(--text-body); margin-bottom: 1.5rem; background: rgba(255,255,255,0.03); padding: 0.9rem; border-radius: 8px; border-left: 3px solid var(--primary);"></p>
+
+        <h4 style="color: #fff; margin-bottom: 0.5rem; font-size: 1rem;">Choix d'Architecture & Invariants Clés</h4>
+        <div id="modalProjectArchitecture" style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.92rem; line-height: 1.6;"></div>
+
+        <h4 style="color: #fff; margin-bottom: 0.6rem; font-size: 0.95rem;">Technologies & Outils Mobilisés</h4>
+        <div class="project-tech-stack" id="modalProjectStack" style="margin-bottom: 1.8rem;"></div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+          <a href="#" target="_blank" class="btn btn-secondary btn-sm" id="modalProjectRepo">
+            <i class="fa-brands fa-github"></i> Consulter le Dépôt GitHub
+          </a>
+          <button class="btn btn-primary btn-sm modal-close-btn">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODALE : CURRICULUM VITAE PROFESSIONNEL (Imprimable / PDF)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 880px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-file-invoice text-orange"></i>
+          <span>Curriculum Vitae — Bamba Dione</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <button class="btn btn-primary btn-sm cv-print-btn" id="printResumeBtn">
+            <i class="fa-solid fa-print"></i> Imprimer / Enregistrer en PDF
+          </button>
+          <button class="modal-close-btn" aria-label="Fermer le CV">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="cv-container">
+          <!-- Entête CV -->
+          <div class="cv-top-bar">
+            <div>
+              <h1 class="cv-name">BAMBA DIONE</h1>
+              <div class="cv-title-role">Développeur Full-Stack & Concepteur Logiciel</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">
+                Spécialisation : Écosystème Laravel 11 • Clean Architecture • APIs & Microservices
+              </div>
+            </div>
+            <div class="cv-contact-info">
+              <div><i class="fa-solid fa-envelope"></i> bamba18dione@gmail.com</div>
+              <div><i class="fa-brands fa-github"></i> github.com/bamba18dione-svg</div>
+              <div><i class="fa-solid fa-location-dot"></i> Dakar, Sénégal</div>
+              <div><i class="fa-solid fa-certificate"></i> Orange Digital Center • Sonatel Academy (P8)</div>
+            </div>
+          </div>
+
+          <!-- Résumé Professionnel -->
+          <section class="cv-section">
+            <h3 class="cv-section-title"><i class="fa-solid fa-user-check"></i> Profil & Synthèse</h3>
+            <p class="cv-item-desc">
+              Développeur Full-Stack formé aux exigences de calibre international à <strong>Orange Digital Center (Sonatel Academy)</strong>. Passionné par la rigueur conceptuelle, le Domain-Driven Design (DDD), la protection stricte des invariants métier et l'automatisation par les tests. Concepteur reconnu de projets civiques et d'entreprises intégrant Laravel 11, Docker, bases relationnelles (PostgreSQL/MySQL) et architectures réactives.
+            </p>
+          </section>
+
+          <!-- Expérience & Projets d'Ingénierie -->
+          <section class="cv-section">
+            <h3 class="cv-section-title"><i class="fa-solid fa-briefcase"></i> Expériences & Réalisations Majeures</h3>
+            
+            <div class="cv-item">
+              <div class="cv-item-header">
+                <div>
+                  <span class="cv-item-title">Concepteur & Développeur Backend</span> — <span class="cv-item-subtitle">UnivRooms Enterprise</span>
+                </div>
+                <span class="cv-item-date">2026</span>
+              </div>
+              <div class="cv-item-desc">
+                <ul>
+                  <li>Architecture Laravel 11 appliquant le découplage Form Requests / Services de domaine / DTOs.</li>
+                  <li>Protection contre la concurrence temporelle via verrous SQL et requêtes d'intersection d'intervalles.</li>
+                  <li>Intégration d'identifiants chaînes sécurisés (ULID) via le trait <code>HasCustomStringId</code>.</li>
+                  <li>Système de notifications asynchrones multi-canaux (WhatsApp Business API, SMS, Mail) sur queues.</li>
+                  <li>Couverture de 100% par des tests unitaires et d'intégration avec PHPUnit (127 assertions).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cv-item">
+              <div class="cv-item-header">
+                <div>
+                  <span class="cv-item-title">Lead Développeur Full-Stack</span> — <span class="cv-item-subtitle">SunuGox (Signal City Sénégal)</span>
+                </div>
+                <span class="cv-item-date">2026</span>
+              </div>
+              <div class="cv-item-desc">
+                <ul>
+                  <li>Développement d'une plateforme républicaine unifiée de signalement des incidents urbains à Dakar.</li>
+                  <li>Conception de 3 espaces dédiés : Citoyen, Agent municipal de terrain et Administrateur de collectivité.</li>
+                  <li>Prise en charge de la voirie, de l'éclairage public, de la salubrité et des objets trouvés/perdus.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cv-item">
+              <div class="cv-item-header">
+                <div>
+                  <span class="cv-item-title">Développeur Web & Interface</span> — <span class="cv-item-subtitle">KaaY NaTT (Tontine Digitale)</span>
+                </div>
+                <span class="cv-item-date">2026</span>
+              </div>
+              <div class="cv-item-desc">
+                <ul>
+                  <li>Création d'une application Single Page (SPA) pour l'automatisation des cotisations d'épargne solidaire.</li>
+                  <li>Calcul en temps réel des tirages, calcul des pénalités de retard et exports de quittances financières JSON.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cv-item">
+              <div class="cv-item-header">
+                <div>
+                  <span class="cv-item-title">Développeur Backend & Base de données</span> — <span class="cv-item-subtitle">Managor Pro & POS</span>
+                </div>
+                <span class="cv-item-date">2025 — 2026</span>
+              </div>
+              <div class="cv-item-desc">
+                <ul>
+                  <li>Modélisation de base de données relationnelle sous PostgreSQL avec gestion des transactions de caisse.</li>
+                  <li>Gestion en flux tendu des stocks critiques, lignes de vente, facturation et approvisionnement.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Formation & Certifications -->
+          <section class="cv-section">
+            <h3 class="cv-section-title"><i class="fa-solid fa-graduation-cap"></i> Formation & Éducation</h3>
+            <div class="cv-item">
+              <div class="cv-item-header">
+                <div>
+                  <span class="cv-item-title">Formation Intensive Développeur Full-Stack</span> — <span class="cv-item-subtitle">Orange Digital Center • Sonatel Academy</span>
+                </div>
+                <span class="cv-item-date">Promotion 8 (2026) — Dakar, Sénégal</span>
+              </div>
+              <div class="cv-item-desc">
+                Spécialisation en architectures web modernes (PHP / Laravel, Node.js, JavaScript/TypeScript, Docker, Linux, Git Flow, Agilité Scrum).
+              </div>
+            </div>
+          </section>
+
+          <!-- Compétences Techniques Synthétiques -->
+          <section class="cv-section">
+            <h3 class="cv-section-title"><i class="fa-solid fa-code"></i> Compétences Clés</h3>
+            <div class="cv-skills-grid">
+              <div class="cv-skill-group">
+                <h5>Backend & Architecture</h5>
+                <p>PHP 8.3, Laravel 11, Node.js, Express, Clean Architecture, DDD, DTOs, Event-Driven, Queues / Jobs.</p>
+              </div>
+              <div class="cv-skill-group">
+                <h5>Bases de Données & Persistance</h5>
+                <p>PostgreSQL, MySQL, Eloquent ORM, Capsule Manager, Migrations, ULID / UUID, Indexation.</p>
+              </div>
+              <div class="cv-skill-group">
+                <h5>Frontend & Expérience Utilisateur</h5>
+                <p>JavaScript (ES6+), TypeScript, Blade, HTML5, CSS3, Tailwind, Single Page Applications (SPA).</p>
+              </div>
+              <div class="cv-skill-group">
+                <h5>DevOps, Qualité & Outils</h5>
+                <p>Docker, Docker Compose, GitLab CI/CD, PHPUnit, PHPStan, Laravel Pint, Git, Nginx, Linux.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteneur des Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#hero" class="brand-logo" style="margin-bottom: 0.8rem;">
+            <span class="logo-bracket">&lt;</span>Bamba<span class="logo-bracket">.dev /&gt;</span>
+          </a>
+          <p class="footer-desc">
+            Artisan logiciel et développeur full-stack passionné par les systèmes fiables, l'élégance architecturale et l'impact positif en Afrique.
+          </p>
+          <div style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--primary); font-family: var(--font-mono);">
+            🟠 Orange Digital Center • Sonatel Academy (Promo 8)
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation Rapide</h4>
+          <ul class="footer-links">
+            <li><a href="#hero" class="footer-link">Accueil</a></li>
+            <li><a href="#about" class="footer-link">À propos & Valeurs</a></li>
+            <li><a href="#skills" class="footer-link">Matrice des Compétences</a></li>
+            <li><a href="#projects" class="footer-link">Projets & Réalisations</a></li>
+            <li><a href="#terminal" class="footer-link">Terminal Bamba Shell</a></li>
+            <li><a href="#contact" class="footer-link">Contact Direct</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Connectivité & Réseaux</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:bamba18dione@gmail.com" class="footer-link">
+                <i class="fa-solid fa-envelope"></i> bamba18dione@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/bamba18dione-svg" target="_blank" class="footer-link">
+                <i class="fa-brands fa-github"></i> GitHub (@bamba18dione-svg)
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)" onclick="window.openResumeModal()" class="footer-link">
+                <i class="fa-solid fa-file-invoice"></i> Télécharger / Imprimer CV
+              </a>
+            </li>
+            <li>
+              <span class="footer-link" style="color: var(--text-faint);">
+                <i class="fa-solid fa-map-pin"></i> Dakar, Sénégal 🇸🇳
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Bamba Dione. Tous droits réservés. Conçu avec passion & rigueur.
+        </div>
+        <div>
+          Clean Code • Domain-Driven Design • High Reliability
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/sound.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

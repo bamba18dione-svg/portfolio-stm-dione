@@ -1,0 +1,168 @@
+/* ==========================================================================
+   CV / RESUME MODAL & PRINT STYLESHEET FOR BAMBA DIONE
+   ========================================================================== */
+
+.cv-container {
+  background: #0f1422;
+  border-radius: var(--radius-md);
+  padding: 2.2rem;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+.cv-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid rgba(var(--primary-rgb), 0.3);
+  padding-bottom: 1.5rem;
+}
+
+.cv-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.cv-title-role {
+  font-size: 1.1rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.cv-contact-info {
+  text-align: right;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.cv-contact-info div {
+  margin-bottom: 0.2rem;
+}
+
+.cv-section {
+  margin-bottom: 1.8rem;
+}
+
+.cv-section-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--border-dim);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cv-section-title i {
+  color: var(--primary);
+}
+
+.cv-item {
+  margin-bottom: 1.25rem;
+}
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.25rem;
+}
+.cv-item-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+.cv-item-subtitle {
+  font-size: 0.88rem;
+  color: var(--primary-light);
+  font-weight: 600;
+}
+.cv-item-date {
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+.cv-item-desc {
+  font-size: 0.88rem;
+  color: var(--text-body);
+}
+.cv-item-desc ul {
+  padding-left: 1.2rem;
+  margin-top: 0.4rem;
+}
+.cv-item-desc li {
+  margin-bottom: 0.25rem;
+}
+
+.cv-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.cv-skill-group h5 {
+  font-size: 0.88rem;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+.cv-skill-group p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   PRINT MEDIA QUERY (Export clean PDF A4)
+   ========================================================================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #resumeModal, #resumeModal * {
+    visibility: visible;
+  }
+  #resumeModal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #ffffff !important;
+  }
+  .modal-dialog {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    transform: none !important;
+  }
+  .modal-header, .cv-print-btn, .modal-close-btn {
+    display: none !important;
+  }
+  .cv-container {
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 0 !important;
+    font-size: 11pt !important;
+  }
+  .cv-name, .cv-section-title, .cv-item-title {
+    color: #000000 !important;
+  }
+  .cv-title-role, .cv-item-subtitle {
+    color: #d65f00 !important;
+  }
+  .cv-contact-info, .cv-item-date, .cv-item-desc, .cv-skill-group p {
+    color: #374151 !important;
+  }
+  .cv-top-bar {
+    border-bottom: 2px solid #d65f00 !important;
+  }
+  .cv-section-title {
+    border-bottom: 1px solid #d1d5db !important;
+  }
+}
