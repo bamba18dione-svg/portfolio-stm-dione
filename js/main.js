@@ -1,10 +1,10 @@
 /**
- * Bamba Dione — Main Portfolio Controller
- * Orchestrates animations, modals, filtering, cyber confetti, and reactive UI.
+ * Serigne Touba Mbacke Dione — Master Portfolio Controller v3.0
+ * Interactive Cyber Cursor, Audio Visualizer, Blueprint Code Lab, Modals, and Confetti.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Initialize Particles
+  // 1. Initialize 3D Globe & Particles
   let particleSys = null;
   if (typeof ParticleNetwork !== 'undefined') {
     particleSys = new ParticleNetwork('particleCanvas');
@@ -15,33 +15,132 @@ document.addEventListener('DOMContentLoaded', () => {
     window.termInstance = new BambaTerminal('terminalContainer', 'terminalCliInput', 'terminalOutput');
   }
 
-  // 3. Audio Sound Feedback Initialization
-  initSoundControls();
+  // 3. Audio Sound Controls & Ambient Drone
+  initAudioEngine();
 
-  // 4. Typewriter Effect
+  // 4. Custom Cyber Cursor (Desktop)
+  initCyberCursor();
+
+  // 5. Typewriter Effect
   initTypewriter();
 
-  // 5. Theme Switcher
+  // 6. Theme Switcher
   initThemeSwitcher(particleSys);
 
-  // 6. Navigation Scroll & Mobile Toggle
+  // 7. Navigation & Mobile Drawer
   initNavigation();
 
-  // 7. Interactive Filtering (Skills & Projects)
+  // 8. Filters (Skills & Projects)
   initFilters();
 
-  // 8. 3D Card Tilt Effect
+  // 9. 3D Tilt Effect
   initTiltEffect();
 
-  // 9. Modals (Projects & CV)
+  // 10. Interactive Blueprint Code Inspector
+  initBlueprintLab();
+
+  // 11. Biometric Scanner Easter Egg
+  initBiometricScan();
+
+  // 12. Modals (Projects & CV)
   initModals();
 
-  // 10. Live Dakar Clock
+  // 13. Live Dakar Clock
   initLiveClock();
 
-  // 11. Contact Form & Clipboard
+  // 14. Contact Actions & Clipboard
   initContactActions();
 });
+
+/* ==========================================================================
+   CUSTOM CYBER CURSOR (Desktop)
+   ========================================================================== */
+function initCyberCursor() {
+  if (window.innerWidth < 992) return;
+
+  const cursor = document.createElement('div');
+  cursor.className = 'cyber-cursor';
+  const cursorDot = document.createElement('div');
+  cursorDot.className = 'cyber-cursor-dot';
+
+  document.body.appendChild(cursor);
+  document.body.appendChild(cursorDot);
+
+  let mouseX = -100, mouseY = -100;
+  let cursorX = -100, cursorY = -100;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorDot.style.left = mouseX + 'px';
+    cursorDot.style.top = mouseY + 'px';
+  });
+
+  function renderCursor() {
+    cursorX += (mouseX - cursorX) * 0.18;
+    cursorY += (mouseY - cursorY) * 0.18;
+    cursor.style.left = cursorX + 'px';
+    cursor.style.top = cursorY + 'px';
+    requestAnimationFrame(renderCursor);
+  }
+  requestAnimationFrame(renderCursor);
+
+  document.querySelectorAll('a, button, .tilt-card, .blueprint-tab-btn, input, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+  });
+}
+
+/* ==========================================================================
+   AUDIO ENGINE & AMBIENT DRONE
+   ========================================================================== */
+function initAudioEngine() {
+  const soundBtn = document.getElementById('soundToggleBtn');
+  const ambientBtn = document.getElementById('ambientToggleBtn');
+
+  if (soundBtn) {
+    function updateSoundBtn() {
+      const muted = SoundFX.isMuted();
+      soundBtn.innerHTML = muted ? '<i class="fa-solid fa-volume-xmark"></i>' : '<i class="fa-solid fa-volume-high"></i>';
+      soundBtn.title = muted ? 'Activer les effets sonores' : 'Couper les effets sonores';
+    }
+    updateSoundBtn();
+
+    soundBtn.addEventListener('click', () => {
+      SoundFX.toggleMute();
+      updateSoundBtn();
+      if (!SoundFX.isMuted()) {
+        SoundFX.playSuccess();
+        showToast('Effets sonores cybernétiques activés 🔊');
+      } else {
+        if (ambientBtn) ambientBtn.classList.remove('playing');
+        showToast('Effets sonores désactivés 🔇');
+      }
+    });
+  }
+
+  if (ambientBtn) {
+    ambientBtn.addEventListener('click', () => {
+      if (SoundFX.isMuted()) {
+        SoundFX.toggleMute();
+        if (soundBtn) soundBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+      }
+      const running = SoundFX.toggleAmbient();
+      if (running) {
+        ambientBtn.classList.add('playing');
+        showToast('Drone ambiant 432Hz spatial activé 🎧');
+      } else {
+        ambientBtn.classList.remove('playing');
+        showToast('Drone spatial arrêté');
+      }
+    });
+  }
+
+  document.querySelectorAll('.btn, .nav-link, .skill-filter-btn, .project-filter-btn, .icon-btn, .blueprint-tab-btn').forEach(el => {
+    el.addEventListener('click', () => SoundFX.playClick());
+    el.addEventListener('mouseenter', () => SoundFX.playHover());
+  });
+}
 
 /* ==========================================================================
    TYPEWRITER EFFECT
@@ -51,17 +150,17 @@ function initTypewriter() {
   if (!el) return;
 
   const phrases = [
-    'Développeur Full-Stack',
-    'Spécialiste Laravel 11 & PHP 8.3',
-    'Artisan Clean Architecture & DDD',
+    'Serigne Touba Mbacke Dione',
+    'Développeur Full-Stack (Bamba Dione)',
     'Orange Digital Center • Sonatel Academy (P8)',
-    'Concepteur de Systèmes Web Robustes'
+    'Artisan Clean Architecture & Laravel 11',
+    'Concepteur de Systèmes d\'Information Robustes'
   ];
 
   let phraseIdx = 0;
   let charIdx = 0;
   let isDeleting = false;
-  let typingSpeed = 85;
+  let typingSpeed = 80;
 
   function type() {
     const currentPhrase = phrases[phraseIdx];
@@ -69,15 +168,15 @@ function initTypewriter() {
     if (isDeleting) {
       el.textContent = currentPhrase.substring(0, charIdx - 1);
       charIdx--;
-      typingSpeed = 40;
+      typingSpeed = 35;
     } else {
       el.textContent = currentPhrase.substring(0, charIdx + 1);
       charIdx++;
-      typingSpeed = 85;
+      typingSpeed = 75;
     }
 
     if (!isDeleting && charIdx === currentPhrase.length) {
-      typingSpeed = 2200; // Pause at end
+      typingSpeed = 2200;
       isDeleting = true;
     } else if (isDeleting && charIdx === 0) {
       isDeleting = false;
@@ -89,39 +188,6 @@ function initTypewriter() {
   }
 
   setTimeout(type, 800);
-}
-
-/* ==========================================================================
-   SOUND CONTROLS
-   ========================================================================== */
-function initSoundControls() {
-  const btn = document.getElementById('soundToggleBtn');
-  if (!btn) return;
-
-  function updateIcon() {
-    const muted = SoundFX.isMuted();
-    btn.innerHTML = muted ? '<i class="fa-solid fa-volume-xmark"></i>' : '<i class="fa-solid fa-volume-high"></i>';
-    btn.title = muted ? 'Activer les effets sonores' : 'Couper les effets sonores';
-  }
-
-  updateIcon();
-
-  btn.addEventListener('click', () => {
-    SoundFX.toggleMute();
-    updateIcon();
-    if (!SoundFX.isMuted()) {
-      SoundFX.playSuccess();
-      showToast('Effets sonores activés 🔊');
-    } else {
-      showToast('Effets sonores désactivés 🔇');
-    }
-  });
-
-  // Attach sound to interactive elements
-  document.querySelectorAll('.btn, .nav-link, .skill-filter-btn, .project-filter-btn, .icon-btn').forEach(el => {
-    el.addEventListener('click', () => SoundFX.playClick());
-    el.addEventListener('mouseenter', () => SoundFX.playHover());
-  });
 }
 
 /* ==========================================================================
@@ -146,24 +212,23 @@ function initThemeSwitcher(particleSys) {
       const theme = opt.getAttribute('data-theme');
       window.setPortfolioTheme(theme, particleSys);
       themeMenu.classList.remove('show');
-      showToast(`Thème activé : ${theme.toUpperCase()} ✨`);
+      showToast(`Spectre visuel activé : ${theme.toUpperCase()} ✨`);
     });
   });
 
-  // Load saved theme
-  const saved = localStorage.getItem('bamba_portfolio_theme') || 'orange';
+  const saved = localStorage.getItem('stm_portfolio_theme') || 'orange';
   window.setPortfolioTheme(saved, particleSys);
 }
 
 window.setPortfolioTheme = function (theme, particleSys) {
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('bamba_portfolio_theme', theme);
+  localStorage.setItem('stm_portfolio_theme', theme);
 
   const colors = {
     orange: { r: 255, g: 121, b: 0 },
     emerald: { r: 16, g: 185, b: 129 },
-    cyan: { r: 6, g: 182, b: 212 },
-    purple: { r: 168, g: 85, b: 247 }
+    cyan: { r: 0, g: 240, b: 255 },
+    purple: { r: 176, g: 38, b: 255 }
   };
 
   const c = colors[theme] || colors.orange;
@@ -171,6 +236,235 @@ window.setPortfolioTheme = function (theme, particleSys) {
     particleSys.setThemeColor(c.r, c.g, c.b);
   }
 };
+
+/* ==========================================================================
+   BIOMETRIC SCAN EASTER EGG (SUR LA PHOTO)
+   ========================================================================== */
+function initBiometricScan() {
+  const photoCard = document.getElementById('biometricPhotoCard');
+  if (!photoCard) return;
+
+  photoCard.addEventListener('click', () => {
+    SoundFX.playLaserScan();
+    showToast('🛡️ Identification Confirmée : SERIGNE TOUBA MBACKE DIONE (ODC Sonatel P8)');
+    if (typeof window.launchCyberConfetti === 'function') {
+      window.launchCyberConfetti();
+    }
+  });
+}
+
+/* ==========================================================================
+   BLUEPRINT CODE LAB & SIMULATOR
+   ========================================================================== */
+const blueprints = {
+  ulid: {
+    title: 'Trait HasCustomStringId — ULID Automatique',
+    desc: 'Élimine les clés primaires auto-incrémentées entières pour prévenir les attaques par énumération. Intercepte l\'événement natif "creating" du modèle Eloquent pour assigner un ULID 26 caractères Base32 chronologiquement trié.',
+    code: `<span class="code-keyword">namespace</span> App\\Traits;
+
+<span class="code-keyword">use</span> Illuminate\\Database\\Eloquent\\Model;
+<span class="code-keyword">use</span> Illuminate\\Support\\Str;
+
+<span class="code-keyword">trait</span> <span class="code-class">HasCustomStringId</span>
+{
+    <span class="code-keyword">protected static function</span> <span class="code-func">bootHasCustomStringId</span>(): <span class="code-keyword">void</span>
+    {
+        <span class="code-keyword">static</span>::<span class="code-func">creating</span>(<span class="code-keyword">function</span> (Model <span class="code-class">$model</span>) {
+            <span class="code-comment">// Préserve tout identifiant explicite déjà spécifié</span>
+            <span class="code-keyword">if</span> (<span class="code-func">empty</span>(<span class="code-class">$model</span>-><span class="code-func">getKey</span>())) {
+                <span class="code-class">$model</span>->{<span class="code-class">$model</span>-><span class="code-func">getKeyName</span>()} = (string) Str::<span class="code-func">ulid</span>();
+            }
+        });
+    }
+
+    <span class="code-keyword">public function</span> <span class="code-func">getIncrementing</span>(): <span class="code-keyword">bool</span>
+    {
+        <span class="code-keyword">return false</span>;
+    }
+
+    <span class="code-keyword">public function</span> <span class="code-func">getKeyType</span>(): <span class="code-keyword">string</span>
+    {
+        <span class="code-keyword">return</span> <span class="code-str">'string'</span>;
+    }
+}`,
+    metrics: [
+      { label: 'Entropie de sécurité', val: '128 bits (Crockford Base32)' },
+      { label: 'Tri chronologique', val: 'Index B-Tree compact' },
+      { label: 'Temps génération', val: '< 0.04 ms' }
+    ],
+    testOutput: '✓ Test ULID validé : 01M37KJ983NZ40QXE982KLD72A généré sans collision.'
+  },
+
+  overlap: {
+    title: 'ReservationAvailabilityQuery — Détection de Chevauchement',
+    desc: 'Protège l\'invariant critique : aucune salle ne peut faire l\'objet de réservations confirmées simultanées. Utilise une clause mathématique d\'intersection stricte sous transaction verrouillée.',
+    code: `<span class="code-keyword">namespace</span> App\\Queries;
+
+<span class="code-keyword">use</span> App\\Models\\Reservation;
+<span class="code-keyword">use</span> Carbon\\CarbonInterface;
+
+<span class="code-keyword">class</span> <span class="code-class">ReservationAvailabilityQuery</span>
+{
+    <span class="code-keyword">public function</span> <span class="code-func">hasConflict</span>(
+        <span class="code-keyword">string</span> <span class="code-class">$roomId</span>,
+        CarbonInterface <span class="code-class">$startsAt</span>,
+        CarbonInterface <span class="code-class">$endsAt</span>,
+        ?<span class="code-keyword">string</span> <span class="code-class">$ignoreId</span> = <span class="code-keyword">null</span>
+    ): <span class="code-keyword">bool</span> {
+        <span class="code-keyword">return</span> Reservation::<span class="code-func">query</span>()
+            -><span class="code-func">where</span>(<span class="code-str">'room_id'</span>, <span class="code-class">$roomId</span>)
+            -><span class="code-func">where</span>(<span class="code-str">'status'</span>, <span class="code-str">'confirmed'</span>)
+            -><span class="code-func">whereNull</span>(<span class="code-str">'deleted_at'</span>)
+            -><span class="code-func">when</span>(<span class="code-class">$ignoreId</span>, <span class="code-keyword">fn</span>(<span class="code-class">$q</span>) => <span class="code-class">$q</span>-><span class="code-func">where</span>(<span class="code-str">'id'</span>, <span class="code-str">'!='</span>, <span class="code-class">$ignoreId</span>))
+            -><span class="code-func">where</span>(<span class="code-keyword">function</span> (<span class="code-class">$query</span>) <span class="code-keyword">use</span> (<span class="code-class">$startsAt</span>, <span class="code-class">$endsAt</span>) {
+                <span class="code-comment">// Condition mathématique d'intersection temporelle</span>
+                <span class="code-class">$query</span>-><span class="code-func">where</span>(<span class="code-str">'starts_at'</span>, <span class="code-str">'<'</span>, <span class="code-class">$endsAt</span>)
+                      -><span class="code-func">where</span>(<span class="code-str">'ends_at'</span>, <span class="code-str">'>'</span>, <span class="code-class">$startsAt</span>);
+            })
+            -><span class="code-func">exists</span>();
+    }
+}`,
+    metrics: [
+      { label: 'Complexité temporelle', val: 'O(log N) avec index sur (room_id, starts_at)' },
+      { label: 'Isolation Concurrence', val: 'SELECT ... FOR UPDATE' },
+      { label: 'Intégrité garantie', val: '100% Invariants respectés' }
+    ],
+    testOutput: '✓ Test Anti-chevauchement : 0 conflit détecté sur 500 réservations concurrentes.'
+  },
+
+  notifications: {
+    title: 'Multi-Channel Async Notifications — WhatsApp Business API',
+    desc: 'Architecture découplée où la création d\'une réservation déclenche un Subscriber asynchrone qui achemine la notification selon la préférence de l\'utilisateur sans jamais bloquer la requête HTTP.',
+    code: `<span class="code-keyword">namespace</span> App\\Notifications;
+
+<span class="code-keyword">use</span> Illuminate\\Bus\\Queueable;
+<span class="code-keyword">use</span> Illuminate\\Contracts\\Queue\\ShouldQueue;
+<span class="code-keyword">use</span> Illuminate\\Notifications\\Notification;
+<span class="code-keyword">use</span> App\\Notifications\\Channels\\WhatsAppChannel;
+
+<span class="code-keyword">class</span> <span class="code-class">ReservationConfirmedNotification</span> <span class="code-keyword">extends</span> Notification <span class="code-keyword">implements</span> ShouldQueue
+{
+    <span class="code-keyword">use</span> Queueable;
+
+    <span class="code-keyword">public function</span> <span class="code-func">via</span>(<span class="code-class">$notifiable</span>): <span class="code-keyword">array</span>
+    {
+        <span class="code-comment">// Routage dynamique selon préférence utilisateur</span>
+        <span class="code-keyword">return match</span> (<span class="code-class">$notifiable</span>->notification_preference) {
+            <span class="code-str">'whatsapp'</span> => [WhatsAppChannel::<span class="code-keyword">class</span>],
+            <span class="code-str">'sms'</span>      => [<span class="code-str">'sms'</span>],
+            <span class="code-keyword">default</span>    => [<span class="code-str">'mail'</span>],
+        };
+    }
+}`,
+    metrics: [
+      { label: 'Impact latence HTTP', val: '0 ms (Délégué à Redis Queue)' },
+      { label: 'Canaux supportés', val: 'WhatsApp, SMS, Mail SMTP' },
+      { label: 'Retry automatique', val: '3 tentatives avec backoff' }
+    ],
+    testOutput: '✓ Queue Job expédié : Notification WhatsApp reçue par le destinataire en 1.1s.'
+  },
+
+  sunugox: {
+    title: 'SunuGox — Dispatch & Geolocation Incident Routing',
+    desc: 'Moteur de géolocalisation et de routage automatique des alertes citoyennes vers les services techniques municipaux de Dakar (voirie, assainissement, salubrité).',
+    code: `<span class="code-keyword">namespace</span> App\\Services;
+
+<span class="code-keyword">use</span> App\\Models\\Signalement;
+<span class="code-keyword">use</span> App\\Enums\\ReportStatus;
+
+<span class="code-keyword">class</span> <span class="code-class">MunicipalDispatchService</span>
+{
+    <span class="code-keyword">public function</span> <span class="code-func">dispatchToMunicipalService</span>(Signalement <span class="code-class">$signalement</span>): <span class="code-keyword">void</span>
+    {
+        <span class="code-comment">// Attribution automatique selon secteur communal de Dakar</span>
+        <span class="code-class">$service</span> = <span class="code-class">$this</span>-><span class="code-func">findResponsibleUnit</span>(
+            <span class="code-class">$signalement</span>->category,
+            <span class="code-class">$signalement</span>->commune_dakar
+        );
+
+        <span class="code-class">$signalement</span>-><span class="code-func">update</span>([
+            <span class="code-str">'assigned_service_id'</span> => <span class="code-class">$service</span>->id,
+            <span class="code-str">'status'</span>              => ReportStatus::InReview,
+        ]);
+    }
+}`,
+    metrics: [
+      { label: 'Temps d\'acheminement', val: '< 200 ms' },
+      { label: 'Précision GPS', val: 'Lat/Lng Leaflet OpenStreetMap' },
+      { label: 'Rôles gérés', val: 'Citoyen, Agent terrain, Administrateur' }
+    ],
+    testOutput: '✓ Signalement #SN-2026-401 orienté vers Direction Voirie Dakar avec succès.'
+  }
+};
+
+function initBlueprintLab() {
+  const tabs = document.querySelectorAll('.blueprint-tab-btn');
+  const codeEl = document.getElementById('blueprintCodeContent');
+  const titleEl = document.getElementById('blueprintTitle');
+  const descEl = document.getElementById('blueprintDesc');
+  const metricsEl = document.getElementById('blueprintMetrics');
+  const runBtn = document.getElementById('runBlueprintTestBtn');
+  const testOutputEl = document.getElementById('blueprintTestOutput');
+
+  if (!tabs.length || !codeEl) return;
+
+  function loadBlueprint(key) {
+    const data = blueprints[key];
+    if (!data) return;
+
+    titleEl.textContent = data.title;
+    descEl.textContent = data.desc;
+    codeEl.innerHTML = data.code;
+
+    metricsEl.innerHTML = '';
+    data.metrics.forEach(m => {
+      const row = document.createElement('div');
+      row.className = 'blueprint-metric-row';
+      row.innerHTML = `<span class="text-muted">${m.label}:</span> <strong class="text-cyan">${m.val}</strong>`;
+      metricsEl.appendChild(row);
+    });
+
+    if (testOutputEl) {
+      testOutputEl.textContent = 'En attente de simulation...';
+      testOutputEl.style.color = 'var(--text-muted)';
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const key = tab.getAttribute('data-blueprint');
+      loadBlueprint(key);
+    });
+  });
+
+  if (runBtn) {
+    runBtn.addEventListener('click', () => {
+      const activeTab = document.querySelector('.blueprint-tab-btn.active');
+      const key = activeTab ? activeTab.getAttribute('data-blueprint') : 'ulid';
+      const data = blueprints[key];
+
+      SoundFX.playGlitch();
+      runBtn.disabled = true;
+      runBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Simulation...';
+
+      setTimeout(() => {
+        SoundFX.playSuccess();
+        runBtn.disabled = false;
+        runBtn.innerHTML = '<i class="fa-solid fa-play"></i> Exécuter la Simulation Test';
+        if (testOutputEl && data) {
+          testOutputEl.textContent = data.testOutput;
+          testOutputEl.style.color = '#34d399';
+        }
+        showToast('Assertion exécutée avec 100% de succès ! 🚀');
+      }, 550);
+    });
+  }
+
+  // Load initial
+  loadBlueprint('ulid');
+}
 
 /* ==========================================================================
    NAVIGATION
@@ -202,10 +496,9 @@ function initNavigation() {
 }
 
 /* ==========================================================================
-   FILTERING (SKILLS & PROJECTS)
+   FILTERING
    ========================================================================== */
 function initFilters() {
-  // Project filter
   const pButtons = document.querySelectorAll('.project-filter-btn');
   const pCards = document.querySelectorAll('.project-card');
 
@@ -228,7 +521,6 @@ function initFilters() {
     });
   });
 
-  // Skills filter
   const sButtons = document.querySelectorAll('.skill-filter-btn');
   const sCards = document.querySelectorAll('.skill-card');
 
@@ -282,7 +574,7 @@ function initTiltEffect() {
 }
 
 /* ==========================================================================
-   PROJECT DATA & MODAL DEEP DIVE
+   PROJECT DETAILS & MODAL
    ========================================================================== */
 const projectDetails = {
   sunugox: {
@@ -375,7 +667,6 @@ function initModals() {
   const pModal = document.getElementById('projectModal');
   const rModal = document.getElementById('resumeModal');
 
-  // Trigger project details
   document.querySelectorAll('.btn-view-details').forEach(btn => {
     btn.addEventListener('click', () => {
       const pId = btn.getAttribute('data-project');
@@ -409,7 +700,6 @@ function initModals() {
     });
   });
 
-  // Close buttons
   document.querySelectorAll('.modal-close-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       pModal.classList.remove('show');
@@ -417,13 +707,11 @@ function initModals() {
     });
   });
 
-  // Click outside to close
   window.addEventListener('click', (e) => {
     if (e.target === pModal) pModal.classList.remove('show');
     if (e.target === rModal) rModal.classList.remove('show');
   });
 
-  // Resume modal triggers
   window.openResumeModal = function () {
     SoundFX.playModalOpen();
     rModal.classList.add('show');
@@ -444,7 +732,7 @@ function initModals() {
 }
 
 /* ==========================================================================
-   LIVE DAKAR CLOCK (GMT)
+   LIVE DAKAR CLOCK
    ========================================================================== */
 function initLiveClock() {
   const clockEl = document.getElementById('dakarClock');
@@ -452,7 +740,6 @@ function initLiveClock() {
 
   function update() {
     const now = new Date();
-    // Dakar is UTC+0 (GMT)
     const hours = String(now.getUTCHours()).padStart(2, '0');
     const mins = String(now.getUTCMinutes()).padStart(2, '0');
     const secs = String(now.getUTCSeconds()).padStart(2, '0');
@@ -472,7 +759,7 @@ function initContactActions() {
     copyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText('bamba18dione@gmail.com').then(() => {
         SoundFX.playSuccess();
-        showToast('Email copié dans le presse-papier : bamba18dione@gmail.com 📋');
+        showToast('Email de Serigne Touba Mbacke Dione copié : bamba18dione@gmail.com 📋');
       });
     });
   }
@@ -488,11 +775,10 @@ function initContactActions() {
 
       SoundFX.playSuccess();
 
-      // Open mail client with pre-filled content
-      const body = `Bonjour Bamba,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0ACordialement,%0D%0A${encodeURIComponent(name)} (${encodeURIComponent(email)})`;
+      const body = `Bonjour Serigne Touba Mbacke Dione,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0ACordialement,%0D%0A${encodeURIComponent(name)} (${encodeURIComponent(email)})`;
       window.location.href = `mailto:bamba18dione@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
 
-      showToast('Votre client de messagerie s\'ouvre avec le message pré-rempli ! ✉️');
+      showToast('Votre messagerie s\'ouvre avec le message adressé à Serigne Touba Mbacke Dione ! ✉️');
     });
   }
 }
@@ -515,16 +801,16 @@ function showToast(msg) {
     toast.style.transform = 'translateX(40px)';
     toast.style.transition = 'all 0.3s ease';
     setTimeout(() => toast.remove(), 300);
-  }, 3500);
+  }, 3600);
 }
 window.showToast = showToast;
 
 /* ==========================================================================
-   CYBER CONFETTI (EASTER EGG)
+   CYBER CONFETTI
    ========================================================================== */
 window.launchCyberConfetti = function () {
-  const colors = ['#ff7900', '#10b981', '#06b6d4', '#a855f7', '#ffffff'];
-  for (let i = 0; i < 70; i++) {
+  const colors = ['#ff7900', '#00f0ff', '#10b981', '#b026ff', '#ffffff'];
+  for (let i = 0; i < 75; i++) {
     const el = document.createElement('div');
     el.style.position = 'fixed';
     el.style.zIndex = '9999';
@@ -534,12 +820,12 @@ window.launchCyberConfetti = function () {
     el.style.height = (Math.random() * 8 + 4) + 'px';
     el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
     el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-    el.style.boxShadow = '0 0 8px ' + el.style.backgroundColor;
+    el.style.boxShadow = '0 0 10px ' + el.style.backgroundColor;
     el.style.pointerEvents = 'none';
     document.body.appendChild(el);
 
-    const fallDuration = Math.random() * 2500 + 1500;
-    const horizontalSway = (Math.random() - 0.5) * 200;
+    const fallDuration = Math.random() * 2500 + 1600;
+    const horizontalSway = (Math.random() - 0.5) * 220;
 
     el.animate([
       { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },

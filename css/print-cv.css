@@ -1,14 +1,15 @@
 /* ==========================================================================
-   CV / RESUME MODAL & PRINT STYLESHEET FOR BAMBA DIONE
+   CV / RESUME MODAL & PRINT STYLESHEET — SERIGNE TOUBA MBACKE DIONE
    ========================================================================== */
 
 .cv-container {
-  background: #0f1422;
+  background: #090e18;
   border-radius: var(--radius-md);
-  padding: 2.2rem;
+  padding: 2.4rem;
   color: #e2e8f0;
   font-family: var(--font-sans);
   line-height: 1.55;
+  border: 1px solid var(--border-dim);
 }
 
 .cv-top-bar {
@@ -16,21 +17,21 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 2rem;
-  border-bottom: 2px solid rgba(var(--primary-rgb), 0.3);
+  border-bottom: 2px solid rgba(var(--primary-rgb), 0.4);
   padding-bottom: 1.5rem;
 }
 
 .cv-name {
-  font-size: 2rem;
+  font-size: 2.1rem;
   font-weight: 800;
   color: #fff;
   letter-spacing: -0.5px;
 }
 
 .cv-title-role {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   color: var(--primary);
-  font-weight: 600;
+  font-weight: 700;
   margin-top: 0.2rem;
 }
 
@@ -40,7 +41,7 @@
   color: var(--text-muted);
 }
 .cv-contact-info div {
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .cv-section {
@@ -148,19 +149,20 @@
     background: #ffffff !important;
     color: #111827 !important;
     padding: 0 !important;
+    border: none !important;
     font-size: 11pt !important;
   }
   .cv-name, .cv-section-title, .cv-item-title {
     color: #000000 !important;
   }
   .cv-title-role, .cv-item-subtitle {
-    color: #d65f00 !important;
+    color: #cc5e00 !important;
   }
   .cv-contact-info, .cv-item-date, .cv-item-desc, .cv-skill-group p {
     color: #374151 !important;
   }
   .cv-top-bar {
-    border-bottom: 2px solid #d65f00 !important;
+    border-bottom: 2px solid #cc5e00 !important;
   }
   .cv-section-title {
     border-bottom: 1px solid #d1d5db !important;

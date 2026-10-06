@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bamba Dione — Développeur Full-Stack & Concepteur Logiciel | ODC Sonatel</title>
+  <title>Serigne Touba Mbacke Dione (Bamba) — Développeur Full-Stack & Concepteur Logiciel | ODC Sonatel</title>
   
   <!-- Meta SEO -->
-  <meta name="description" content="Portfolio officiel de Bamba Dione, Développeur Full-Stack & Concepteur Logiciel (Orange Digital Center • Sonatel Academy). Spécialiste Laravel 11, Clean Architecture, APIs REST et Docker.">
-  <meta name="keywords" content="Bamba Dione, Ahmadoul Khadim Dione, Développeur Full-Stack, Laravel, PHP, Dakar, Sénégal, Orange Digital Center, Sonatel Academy, Clean Architecture, SunuGox">
-  <meta name="author" content="Bamba Dione">
+  <meta name="description" content="Portfolio officiel de Serigne Touba Mbacke Dione (Bamba Dione), Développeur Full-Stack & Concepteur Logiciel (Orange Digital Center • Sonatel Academy Promo 8). Spécialiste Laravel 11, Clean Architecture, DDD, APIs REST et Docker.">
+  <meta name="keywords" content="Serigne Touba Mbacke Dione, Bamba Dione, Développeur Full-Stack, Laravel 11, PHP 8.3, Dakar, Sénégal, Orange Digital Center, Sonatel Academy, Clean Architecture, SunuGox, UnivRooms">
+  <meta name="author" content="Serigne Touba Mbacke Dione">
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Bamba Dione — Développeur Full-Stack & Concepteur Logiciel">
-  <meta property="og:description" content="Portfolio d'ingénierie logicielle : Laravel 11, Clean Architecture, DDD, Docker et écosystème web moderne.">
+  <meta property="og:title" content="Serigne Touba Mbacke Dione — Développeur Full-Stack & Concepteur Logiciel">
+  <meta property="og:description" content="Portfolio d'ingénierie logicielle d'élite : Laravel 11, Clean Architecture, Invariants Métier, Docker et écosystème web moderne.">
   <meta property="og:image" content="assets/bamba.jpg">
 
   <!-- Favicon -->
@@ -33,19 +33,22 @@
 </head>
 <body>
 
-  <!-- Canvas de constellations interactives -->
+  <!-- Overlay Cyber Grille Perspective -->
+  <div class="cyber-grid-overlay"></div>
+
+  <!-- Canvas de constellations & Globe 3D interactif -->
   <canvas id="particleCanvas"></canvas>
 
-  <!-- Lueurs d'ambiance d'arrière-plan -->
+  <!-- Lueurs d'ambiance cosmique -->
   <div class="ambient-glow glow-1"></div>
   <div class="ambient-glow glow-2"></div>
   <div class="ambient-glow glow-3"></div>
 
-  <!-- Barre de Navigation -->
+  <!-- Barre de Navigation Haute-Fidélité -->
   <header class="navbar" id="mainNavbar">
     <div class="container nav-container">
       <a href="#hero" class="brand-logo">
-        <span class="logo-bracket">&lt;</span>Bamba<span class="logo-bracket">.dev /&gt;</span>
+        <span class="logo-bracket">&lt;</span><span class="logo-badge">STM</span><span style="margin-left:4px;">Dione</span><span class="logo-bracket">.dev /&gt;</span>
         <span class="logo-dot"></span>
       </a>
 
@@ -53,6 +56,7 @@
         <ul class="nav-links" id="navLinks">
           <li><a href="#hero" class="nav-link active">Accueil</a></li>
           <li><a href="#about" class="nav-link">À propos</a></li>
+          <li><a href="#blueprint" class="nav-link">Lab Architecture</a></li>
           <li><a href="#skills" class="nav-link">Compétences</a></li>
           <li><a href="#projects" class="nav-link">Projets</a></li>
           <li><a href="#terminal" class="nav-link">Terminal</a></li>
@@ -62,12 +66,23 @@
       </nav>
 
       <div class="nav-actions">
+        <!-- Ambient Sci-Fi Drone Toggle -->
+        <button class="audio-viz-btn" id="ambientToggleBtn" title="Drone audio ambiant 432Hz">
+          <div class="audio-bars">
+            <span class="audio-bar b1"></span>
+            <span class="audio-bar b2"></span>
+            <span class="audio-bar b3"></span>
+            <span class="audio-bar b4"></span>
+          </div>
+          <span style="font-size:0.75rem; font-family:var(--font-mono); font-weight:600;">DRONE</span>
+        </button>
+
         <!-- SFX Sound Toggle -->
         <button class="icon-btn" id="soundToggleBtn" aria-label="Activer/Couper les effets sonores">
           <i class="fa-solid fa-volume-high"></i>
         </button>
 
-        <!-- Thème Sélecteur -->
+        <!-- Thème Sélecteur Spectrale -->
         <div class="theme-dropdown">
           <button class="icon-btn" id="themeToggleBtn" aria-label="Changer de thème visuel">
             <i class="fa-solid fa-palette"></i>
@@ -76,14 +91,14 @@
             <button class="theme-opt" data-theme="orange">
               <span class="color-dot" style="background:#ff7900"></span> Sonatel Orange
             </button>
-            <button class="theme-opt" data-theme="emerald">
-              <span class="color-dot" style="background:#10b981"></span> Cyber Émeraude
-            </button>
             <button class="theme-opt" data-theme="cyan">
-              <span class="color-dot" style="background:#06b6d4"></span> Bleu Électrique
+              <span class="color-dot" style="background:#00f0ff"></span> Cyber Cyan
+            </button>
+            <button class="theme-opt" data-theme="emerald">
+              <span class="color-dot" style="background:#10b981"></span> Néo Émeraude
             </button>
             <button class="theme-opt" data-theme="purple">
-              <span class="color-dot" style="background:#a855f7"></span> Néo Violet
+              <span class="color-dot" style="background:#b026ff"></span> Hyper Violet
             </button>
           </div>
         </div>
@@ -115,13 +130,19 @@
         <div class="hero-badge-wrap">
           <div class="status-pill">
             <span class="status-dot"></span>
-            <span>Disponible pour opportunités • Dakar, Sénégal 🇸🇳</span>
+            <span>Disponible pour Grands Projets • Dakar, Sénégal 🇸🇳</span>
+          </div>
+          <div class="motto-pill">
+            <i class="fa-solid fa-bolt"></i> « Jëf jël ci kanam » — Excellence Logicielle
           </div>
         </div>
 
         <h1 class="hero-title">
           Bonjour, je suis <br>
-          <span class="text-gradient">Bamba Dione</span>
+          <span class="hero-name-full">Serigne Touba Mbacke Dione</span>
+          <span style="font-size: 1.4rem; color: var(--text-muted); font-weight: 500; display: block; margin-top: 0.2rem;">
+            (Bamba Dione)
+          </span>
         </h1>
 
         <div class="hero-subtitle">
@@ -131,66 +152,79 @@
         </div>
 
         <p class="hero-desc">
-          Artisan logiciel façonné à <strong>Orange Digital Center • Sonatel Academy (Promo 8)</strong>. 
-          Je conçois des applications web robustes, pérennes et hautement performantes, fondées sur la 
-          <strong>Clean Architecture</strong>, le respect strict des <strong>invariants métier</strong>, 
-          l'écosystème <strong>Laravel 11</strong> et les technologies cloud contemporaines.
+          Artisan logiciel et concepteur façonné au cœur d'<strong>Orange Digital Center • Sonatel Academy (Cohorte P8)</strong>. 
+          Je bâtis des systèmes d'information web à haute fiabilité fondés sur la <strong>Clean Architecture</strong>, 
+          le respect absolu des <strong>invariants métier</strong>, l'écosystème <strong>Laravel 11 & PHP 8.3</strong>, 
+          les identifiants sécurisés (ULID) et la conteneurisation <strong>Docker</strong>.
         </p>
 
         <div class="hero-cta-group">
           <a href="#projects" class="btn btn-primary">
-            <i class="fa-solid fa-rocket"></i> Explorer mes Projets
+            <i class="fa-solid fa-rocket"></i> Explorer mes Réalisations
+          </a>
+          <a href="#blueprint" class="btn btn-cyan">
+            <i class="fa-solid fa-microchip"></i> Lab Architecture & Code
           </a>
           <a href="#terminal" class="btn btn-secondary">
-            <i class="fa-solid fa-code"></i> Lancer Bamba Shell
-          </a>
-          <a href="mailto:bamba18dione@gmail.com" class="btn btn-outline" id="quickEmailBtn">
-            <i class="fa-solid fa-envelope"></i> bamba18dione@gmail.com
+            <i class="fa-solid fa-code"></i> Terminal STM Shell
           </a>
         </div>
 
         <div class="hero-stats">
           <div class="stat-card">
             <div class="stat-num">15<span class="stat-plus">+</span></div>
-            <div class="stat-label">Projets Conçus</div>
+            <div class="stat-label">Systèmes & Architectures</div>
           </div>
           <div class="stat-card">
             <div class="stat-num">ODC<span class="stat-plus"> P8</span></div>
-            <div class="stat-label">Sonatel Academy</div>
+            <div class="stat-label">Orange Digital Center</div>
           </div>
           <div class="stat-card">
             <div class="stat-num">100<span class="stat-plus">%</span></div>
-            <div class="stat-label">Qualité & Tests (CI/CD)</div>
+            <div class="stat-label">Couverture & Tests (PHPUnit)</div>
           </div>
         </div>
       </div>
 
-      <!-- Photographie et Halo Holographique -->
+      <!-- Photographie Officielle avec Cyber HUD Scanner -->
       <div class="hero-visual">
-        <div class="photo-halo tilt-card">
+        <div class="cyber-hud-card tilt-card" id="biometricPhotoCard" title="Cliquez pour scanner l'empreinte biométrique">
+          <!-- HUD Corner Brackets -->
+          <div class="hud-corner hc-tl"></div>
+          <div class="hud-corner hc-tr"></div>
+          <div class="hud-corner hc-bl"></div>
+          <div class="hud-corner hc-br"></div>
+
           <div class="photo-inner">
-            <img src="assets/bamba.jpg" alt="Bamba Dione - Développeur Full-Stack Orange Digital Center Sonatel" class="profile-img">
+            <!-- Rayon Laser Hologramme Animé -->
+            <div class="hologram-scanline"></div>
+
+            <img src="assets/bamba.jpg" alt="Serigne Touba Mbacke Dione - Développeur Full-Stack Orange Digital Center Sonatel" class="profile-img">
+            
             <div class="photo-overlay-badge">
-              <span class="photo-badge-title">Bamba Dione</span>
+              <span class="photo-badge-title">Serigne Touba Mbacke Dione</span>
               <span class="photo-badge-sub">
                 <i class="fa-solid fa-building-shield"></i> Orange Digital Center • Sonatel
+              </span>
+              <span class="photo-badge-loc">
+                <i class="fa-solid fa-satellite-dish"></i> Dakar [14.7167° N, 17.4677° W] • Cohorte P8
               </span>
             </div>
           </div>
         </div>
 
-        <!-- Badges flottants interactifs -->
+        <!-- Badges flottants 3D interactifs -->
         <div class="floating-badge fb-1">
           <i class="fa-brands fa-laravel" style="color: #f55247;"></i>
-          <span>Laravel 11 & DDD</span>
+          <span>Laravel 11 & Clean DDD</span>
         </div>
         <div class="floating-badge fb-2">
           <i class="fa-brands fa-php" style="color: #8892be;"></i>
           <span>PHP 8.3 & Invariants</span>
         </div>
         <div class="floating-badge fb-3">
-          <i class="fa-brands fa-docker" style="color: #2496ed;"></i>
-          <span>Docker & DevOps</span>
+          <i class="fa-brands fa-docker" style="color: #00f0ff;"></i>
+          <span>Docker & DevOps CI/CD</span>
         </div>
       </div>
     </div>
@@ -198,34 +232,40 @@
 
   <!-- ==========================================================================
        SECTION À PROPOS & VISION
-       ========================================================================== */ -->
+       ========================================================================== -->
   <section class="section" id="about">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag"><i class="fa-solid fa-user-astronaut"></i> Profil & Identité</span>
-        <h2 class="section-title">L'Art de Concevoir un Logiciel Robuste</h2>
+        <span class="section-tag"><i class="fa-solid fa-user-astronaut"></i> Profil & Philosophie</span>
+        <h2 class="section-title">L'Excellence du Code au Service de l'Impact</h2>
         <p class="section-subtitle">
-          De l'immersion intensive à Sonatel Academy aux systèmes d'information d'envergure.
+          De l'immersion intensive à Orange Digital Center (Sonatel Academy) à la création de plateformes résilientes.
         </p>
       </div>
 
       <div class="about-grid">
         <div class="about-text">
           <p>
-            Je suis <strong>Bamba Dione</strong> (Ahmadoul Khadim), développeur full-stack sénégalais passionné par l'architecture logicielle, les bases de données relationnelles et la création de produits technologiques à fort impact humain et économique.
+            Je suis <strong>Serigne Touba Mbacke Dione</strong> (également connu sous <strong>Bamba Dione</strong>), 
+            développeur full-stack sénégalais passionné par la modélisation logicielle de pointe, 
+            l'étanchéité des architectures de données et l'émergence de solutions technologiques africaines majeures.
           </p>
           <p>
-            Formé au cœur du prestigieux pôle d'innovation <strong>Orange Digital Center (Sonatel Academy - Promotion 8)</strong>, j'ai développé une rigueur d'ingénierie sans compromis : séparation nette des responsabilités, modélisation de domaines complexes, tests automatisés de bout en bout et conteneurisation DevOps.
+            Mon cursus au sein d'<strong>Orange Digital Center • Sonatel Academy (Promo 8)</strong> m'a forgé 
+            une exigence absolue : découplage strict entre la couche d'orchestration HTTP et le domaine métier, 
+            isolation des transactions, identification sécurisée par ULID, files d'attente asynchrones et validation continue automatisée.
           </p>
 
           <div class="highlight-box">
             <p>
-              « Un code bien écrit n'est pas seulement un code qui fonctionne : c'est un code qui protège ses invariants métier, qui résiste à l'imprévu et qui évolue avec élégance au fil des années. »
+              « Un système informatique ne vaut que par la solidité de ses invariants. Chaque contrôleur doit être mince, chaque règle de domaine inaltérable, et chaque transaction protégée contre l'imprévu. »
             </p>
           </div>
 
           <p>
-            Mes réalisations couvrent la <strong>Civic Tech</strong> avec <em>SunuGox (Signal City Sénégal)</em>, les plateformes de <strong>Fintech solidaire</strong> avec <em>KaaY NaTT</em>, ainsi que des moteurs avancés de réservation universitaire et des architectures conteneurisées avec Docker et CI/CD.
+            Mes chantiers concrets incluent la <strong>Civic Tech</strong> avec <em>SunuGox (Signal City Sénégal)</em>, 
+            la <strong>Fintech solidaire</strong> avec <em>KaaY NaTT (Tontine Digitale)</em>, 
+            et des moteurs d'entreprise tels que <em>UnivRooms Enterprise</em> et <em>Managor Pro</em>.
           </p>
         </div>
 
@@ -234,7 +274,7 @@
             <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
             <h3 class="value-title">Invariants Métier</h3>
             <p class="value-desc">
-              Protection rigoureuse de la logique applicative par des Form Requests étanches, des DTOs typés et des transactions atomiques.
+              Form Requests étanches, DTOs immuables et verrous transactionnels pour interdire les états incohérents en base.
             </p>
           </div>
 
@@ -242,15 +282,15 @@
             <div class="value-icon"><i class="fa-solid fa-cubes"></i></div>
             <h3 class="value-title">Clean Architecture</h3>
             <p class="value-desc">
-              Découplage strict entre la couche HTTP, le domaine métier et la persistance des données pour une maintenabilité pérenne.
+              Séparation hermétique Domaine / HTTP / Persistance : le métier reste testable et indépendant du framework.
             </p>
           </div>
 
           <div class="value-card tilt-card">
             <div class="value-icon"><i class="fa-solid fa-vial-circle-check"></i></div>
-            <h3 class="value-title">Culture Test & CI/CD</h3>
+            <h3 class="value-title">Culture Tests & CI/CD</h3>
             <p class="value-desc">
-              Suites de tests unitaires et d'intégration avec PHPUnit, analyse statique rigoureuse via PHPStan et pipelines GitLab CI/CD automatisés.
+              Suites automatisées PHPUnit (Unit & Feature), PHPStan sans concessions, Laravel Pint et pipelines GitLab CI.
             </p>
           </div>
 
@@ -258,8 +298,67 @@
             <div class="value-icon"><i class="fa-solid fa-globe-africa"></i></div>
             <h3 class="value-title">Impact Numérique</h3>
             <p class="value-desc">
-              Engagé pour l'essor de solutions concrètes répondant aux besoins citoyens, de transport et d'inclusion financière au Sénégal.
+              Engagement républicain et social : gouvernance municipale, inclusion financière et modernisation des services.
             </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       NOUVELLE SECTION : LAB ARCHITECTURE & BLUEPRINT INSPECTOR
+       ========================================================================== -->
+  <section class="section" id="blueprint" style="background: rgba(7, 10, 18, 0.65);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fa-solid fa-microchip"></i> Laboratoire Technique</span>
+        <h2 class="section-title">Inspecteur d'Architecture & Code Blueprint</h2>
+        <p class="section-subtitle">
+          Examinez en direct les briques logicielles conçues par Serigne Touba Mbacke Dione et lancez des simulations d'assertion.
+        </p>
+      </div>
+
+      <div class="blueprint-card">
+        <!-- Onglets interactifs -->
+        <div class="blueprint-tabs-nav">
+          <button class="blueprint-tab-btn active" data-blueprint="ulid">
+            <i class="fa-solid fa-fingerprint"></i> HasCustomStringId.php (ULID)
+          </button>
+          <button class="blueprint-tab-btn" data-blueprint="overlap">
+            <i class="fa-solid fa-shield-halved"></i> OverlapGuard.php (Anti-Chevauchement)
+          </button>
+          <button class="blueprint-tab-btn" data-blueprint="notifications">
+            <i class="fa-solid fa-paper-plane"></i> WhatsAppAsync.php (Queues)
+          </button>
+          <button class="blueprint-tab-btn" data-blueprint="sunugox">
+            <i class="fa-solid fa-map-location-dot"></i> MunicipalDispatch.php (SunuGox)
+          </button>
+        </div>
+
+        <div class="blueprint-content-area">
+          <!-- Code Pane -->
+          <div class="blueprint-code-pane">
+            <pre><code id="blueprintCodeContent"></code></pre>
+          </div>
+
+          <!-- Explain & Simulation Pane -->
+          <div class="blueprint-explain-pane">
+            <div>
+              <h3 class="blueprint-explain-title" id="blueprintTitle">Trait HasCustomStringId</h3>
+              <p class="blueprint-explain-desc" id="blueprintDesc"></p>
+
+              <div class="blueprint-metrics-box" id="blueprintMetrics"></div>
+            </div>
+
+            <div>
+              <button class="btn btn-primary btn-sm" id="runBlueprintTestBtn" style="width: 100%; margin-bottom: 0.75rem;">
+                <i class="fa-solid fa-play"></i> Exécuter la Simulation Test
+              </button>
+              <div id="blueprintTestOutput" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                En attente de simulation...
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -269,7 +368,7 @@
   <!-- ==========================================================================
        SECTION MATRICE DES COMPÉTENCES
        ========================================================================== -->
-  <section class="section" id="skills" style="background: rgba(10, 14, 23, 0.45);">
+  <section class="section" id="skills">
     <div class="container">
       <div class="section-header">
         <span class="section-tag"><i class="fa-solid fa-layer-group"></i> Matrice Technique</span>
@@ -380,7 +479,7 @@
         <div class="skill-card tilt-card" data-category="devops">
           <div class="skill-header">
             <div class="skill-info">
-              <div class="skill-icon-wrap"><i class="fa-brands fa-docker" style="color: #2496ed;"></i></div>
+              <div class="skill-icon-wrap"><i class="fa-brands fa-docker" style="color: #00f0ff;"></i></div>
               <div>
                 <h4 class="skill-name">Docker & Conteneurs</h4>
                 <span class="skill-category-badge">Infrastructure</span>
@@ -468,7 +567,7 @@
   </section>
 
   <!-- ==========================================================================
-       SECTION PROJETS PHARES (SHOWCASE)
+       SECTION PROJETS PHARES
        ========================================================================== -->
   <section class="section" id="projects">
     <div class="container">
@@ -679,15 +778,15 @@
   </section>
 
   <!-- ==========================================================================
-       SECTION TERMINAL INTERACTIF : BAMBA SHELL v2.6
+       SECTION TERMINAL INTERACTIF : STM SHELL v3.0
        ========================================================================== -->
-  <section class="section" id="terminal" style="background: rgba(8, 11, 18, 0.7);">
+  <section class="section" id="terminal" style="background: rgba(6, 9, 15, 0.75);">
     <div class="container">
       <div class="section-header">
         <span class="section-tag"><i class="fa-solid fa-terminal"></i> Console Développeur</span>
-        <h2 class="section-title">Bamba Shell v2.6</h2>
+        <h2 class="section-title">STM Shell v3.0 Ultra</h2>
         <p class="section-subtitle">
-          Testez directement mon terminal interactif dans votre navigateur. Tapez vos commandes comme un véritable ingénieur système !
+          Le terminal interactif officiel de Serigne Touba Mbacke Dione. Exécutez des commandes système en temps réel !
         </p>
       </div>
 
@@ -699,12 +798,13 @@
             <span class="control-dot dot-green"></span>
           </div>
           <div class="terminal-title">
-            <i class="fa-solid fa-cube"></i> bamba@odc-senegal:~ (bash)
+            <i class="fa-solid fa-cube"></i> stm-dione@odc-senegal:~ (bash)
           </div>
           <div class="terminal-actions-top">
             <button class="term-btn-mini" onclick="window.termInstance.executeCommand('help')">help</button>
-            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('skills')">skills</button>
-            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('projects')">projects</button>
+            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('whoami')">whoami</button>
+            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('blueprint')">blueprint</button>
+            <button class="term-btn-mini" onclick="window.termInstance.executeCommand('telemetry')">telemetry</button>
             <button class="term-btn-mini" onclick="window.termInstance.executeCommand('sudo hire')">sudo hire</button>
             <button class="term-btn-mini" onclick="window.termInstance.executeCommand('clear')">clear</button>
           </div>
@@ -714,8 +814,8 @@
           <div id="terminalOutput"></div>
           
           <div class="terminal-input-row">
-            <span class="term-prompt">bamba@odc-senegal:~$</span>
-            <input type="text" id="terminalCliInput" class="term-cli-input" autocomplete="off" spellcheck="false" placeholder="Tapez une commande (ex: help, about, skills, cv, sudo hire)..." autofocus>
+            <span class="term-prompt">stm-dione@odc-senegal:~$</span>
+            <input type="text" id="terminalCliInput" class="term-cli-input" autocomplete="off" spellcheck="false" placeholder="Tapez une commande (ex: help, whoami, blueprint, telemetry, cv, sudo hire)..." autofocus>
           </div>
         </div>
       </div>
@@ -731,7 +831,7 @@
         <span class="section-tag"><i class="fa-solid fa-timeline"></i> Trajectoire</span>
         <h2 class="section-title">Parcours & Immersion Professionnelle</h2>
         <p class="section-subtitle">
-          Une formation de haut niveau couplée à la réalisation continue de projets complexes.
+          Une formation d'élite à Orange Digital Center couplée à la réalisation continue de projets complexes.
         </p>
       </div>
 
@@ -783,13 +883,13 @@
   <!-- ==========================================================================
        SECTION CONTACT & COLLABORATION
        ========================================================================== -->
-  <section class="section" id="contact" style="background: rgba(10, 14, 23, 0.55);">
+  <section class="section" id="contact" style="background: rgba(8, 12, 20, 0.6);">
     <div class="container">
       <div class="section-header">
         <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Prise de Contact</span>
         <h2 class="section-title">Concrétisons Vos Projets Ensemble</h2>
         <p class="section-subtitle">
-          Vous recherchez un développeur rigoureux pour renforcer votre équipe ou bâtir une architecture fiable ? Contactez-moi directement.
+          Vous recherchez un développeur d'exception pour bâtir une architecture fiable ? Contactez directement Serigne Touba Mbacke Dione.
         </p>
       </div>
 
@@ -825,7 +925,7 @@
               <div class="contact-label">Localisation & Fuseau</div>
               <div class="contact-val">Dakar, Sénégal 🇸🇳</div>
               <div style="font-size: 0.8rem; color: var(--primary); font-family: var(--font-mono); margin-top: 0.2rem;">
-                <i class="fa-regular fa-clock"></i> Heure locale : <span id="dakarClock">00:00:00 GMT</span>
+                <i class="fa-regular fa-clock"></i> Heure de Dakar : <span id="dakarClock">00:00:00 GMT</span>
               </div>
             </div>
           </div>
@@ -841,12 +941,12 @@
           </div>
         </div>
 
-        <!-- Formulaire de contact dynamique -->
+        <!-- Formulaire dynamique -->
         <div class="contact-form-card">
           <form id="contactForm">
             <div class="form-group">
-              <label for="c_name" class="form-label">Votre Nom / Entreprise *</label>
-              <input type="text" id="c_name" class="form-control" placeholder="Ex: Fatou Ndiaye / Entreprise Tech" required>
+              <label for="c_name" class="form-label">Votre Nom / Organisation *</label>
+              <input type="text" id="c_name" class="form-control" placeholder="Ex: Directrice Technique / Recruteur" required>
             </div>
 
             <div class="form-group">
@@ -857,20 +957,20 @@
             <div class="form-group">
               <label for="c_subject" class="form-label">Objet de la collaboration *</label>
               <select id="c_subject" class="form-control" required>
-                <option value="Proposition de poste / Recrutement">Proposition de poste / Recrutement CDI / CDD</option>
-                <option value="Projet Freelance & Développement">Projet Freelance & Développement sur-mesure</option>
-                <option value="Partenariat Technique & Innovation">Partenariat Technique & Innovation</option>
-                <option value="Autre demande">Autre opportunité</option>
+                <option value="Offre de Recrutement — Serigne Touba Mbacke Dione">Offre de Recrutement CDI / CDD</option>
+                <option value="Projet Logiciel d'Envergure">Projet Logiciel d'Envergure / Mission Freelance</option>
+                <option value="Partenariat Technologique">Partenariat Technologique & Innovation</option>
+                <option value="Autre opportunité">Autre échange professionnel</option>
               </select>
             </div>
 
             <div class="form-group">
               <label for="c_message" class="form-label">Message détaillé *</label>
-              <textarea id="c_message" class="form-control" placeholder="Décrivez votre besoin, les technologies ou les objectifs du projet..." required></textarea>
+              <textarea id="c_message" class="form-control" placeholder="Présentez votre projet, vos technologies cibles ou les contours de votre besoin..." required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-              <i class="fa-solid fa-paper-plane"></i> Envoyer le Message Direct
+              <i class="fa-solid fa-paper-plane"></i> Transmettre le Message Direct
             </button>
           </form>
         </div>
@@ -923,7 +1023,7 @@
       <div class="modal-header">
         <div class="modal-title">
           <i class="fa-solid fa-file-invoice text-orange"></i>
-          <span>Curriculum Vitae — Bamba Dione</span>
+          <span>Curriculum Vitae — Serigne Touba Mbacke Dione</span>
         </div>
         <div style="display: flex; align-items: center; gap: 0.75rem;">
           <button class="btn btn-primary btn-sm cv-print-btn" id="printResumeBtn">
@@ -938,10 +1038,10 @@
           <!-- Entête CV -->
           <div class="cv-top-bar">
             <div>
-              <h1 class="cv-name">BAMBA DIONE</h1>
-              <div class="cv-title-role">Développeur Full-Stack & Concepteur Logiciel</div>
+              <h1 class="cv-name">SERIGNE TOUBA MBACKE DIONE</h1>
+              <div class="cv-title-role">Développeur Full-Stack & Concepteur Logiciel (Bamba Dione)</div>
               <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">
-                Spécialisation : Écosystème Laravel 11 • Clean Architecture • APIs & Microservices
+                Spécialisation : Écosystème Laravel 11 • Clean Architecture • Invariants Métier & DevOps
               </div>
             </div>
             <div class="cv-contact-info">
@@ -1083,13 +1183,13 @@
       <div class="footer-top">
         <div>
           <a href="#hero" class="brand-logo" style="margin-bottom: 0.8rem;">
-            <span class="logo-bracket">&lt;</span>Bamba<span class="logo-bracket">.dev /&gt;</span>
+            <span class="logo-bracket">&lt;</span><span class="logo-badge">STM</span><span style="margin-left:4px;">Dione</span><span class="logo-bracket">.dev /&gt;</span>
           </a>
           <p class="footer-desc">
-            Artisan logiciel et développeur full-stack passionné par les systèmes fiables, l'élégance architecturale et l'impact positif en Afrique.
+            Artisan logiciel et concepteur full-stack passionné par les systèmes fiables, l'élégance architecturale et l'impact positif au Sénégal et en Afrique.
           </p>
           <div style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--primary); font-family: var(--font-mono);">
-            🟠 Orange Digital Center • Sonatel Academy (Promo 8)
+            🟠 Orange Digital Center • Sonatel Academy (Cohorte P8)
           </div>
         </div>
 
@@ -1097,10 +1197,11 @@
           <h4 class="footer-title">Navigation Rapide</h4>
           <ul class="footer-links">
             <li><a href="#hero" class="footer-link">Accueil</a></li>
-            <li><a href="#about" class="footer-link">À propos & Valeurs</a></li>
+            <li><a href="#about" class="footer-link">À propos & Vision</a></li>
+            <li><a href="#blueprint" class="footer-link">Lab Architecture & Code</a></li>
             <li><a href="#skills" class="footer-link">Matrice des Compétences</a></li>
-            <li><a href="#projects" class="footer-link">Projets & Réalisations</a></li>
-            <li><a href="#terminal" class="footer-link">Terminal Bamba Shell</a></li>
+            <li><a href="#projects" class="footer-link">Projets Phares</a></li>
+            <li><a href="#terminal" class="footer-link">Terminal STM Shell</a></li>
             <li><a href="#contact" class="footer-link">Contact Direct</a></li>
           </ul>
         </div>
@@ -1134,10 +1235,10 @@
 
       <div class="footer-bottom">
         <div>
-          &copy; 2026 Bamba Dione. Tous droits réservés. Conçu avec passion & rigueur.
+          &copy; 2026 Serigne Touba Mbacke Dione. Tous droits réservés.
         </div>
         <div>
-          Clean Code • Domain-Driven Design • High Reliability
+          « Jëf jël ci kanam » • Clean Architecture • Sonatel Academy P8
         </div>
       </div>
     </div>
