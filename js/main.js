@@ -623,6 +623,7 @@ const projectDetails = {
     title: 'SunuGox • Signal City Sénégal',
     badge: 'Civic Tech & Smart City',
     bannerIcon: 'fa-solid fa-city',
+    image: 'assets/projects/sunugox.jpg',
     summary: 'Dispositif républicain de signalement citoyen et de gouvernance municipale unifiée pour la République du Sénégal.',
     problem: 'Absence de canal unifié et transparent entre les citoyens de Dakar et les services techniques municipaux pour signaler et traiter les défaillances urbaines.',
     architecture: `
@@ -641,6 +642,7 @@ const projectDetails = {
     title: 'Cours Alygne • Plateforme E-Learning',
     badge: 'EdTech • Node.js & React',
     bannerIcon: 'fa-solid fa-graduation-cap',
+    image: 'assets/projects/cours-alygne.jpg',
     summary: 'Plateforme moderne de cours en ligne et de suivi pédagogique réalisée en Full-Stack avec React côté client et Node.js côté serveur.',
     problem: 'Offrir un espace d\'apprentissage en ligne fluide, rapide et structuré facilitant l\'accès aux formations et le suivi des cours sur tout appareil.',
     architecture: `
@@ -659,6 +661,7 @@ const projectDetails = {
     title: 'UnivRooms Enterprise — Réservation de Salles',
     badge: 'Clean Architecture & Laravel',
     bannerIcon: 'fa-solid fa-door-open',
+    image: 'assets/projects/univrooms.jpg',
     summary: 'Système robuste de gestion et de réservation de salles universitaires développé selon les plus hauts standards d\'architecture logicielle.',
     problem: 'Éviter impérativement les conflits et chevauchements de réservation en environnement concurrent, avec traçabilité et réactivité en temps réel.',
     architecture: `
@@ -677,6 +680,7 @@ const projectDetails = {
     title: 'KaaY NaTT — Tontine Digitale Collaborative',
     badge: 'Fintech & Épargne Solidaire',
     bannerIcon: 'fa-solid fa-hand-holding-dollar',
+    image: 'assets/projects/kaay-natt.jpg',
     summary: 'Plateforme moderne de digitalisation et d\'automatisation des cotisations d\'épargne communautaires (tontines).',
     problem: 'Opacité, registres papier, litiges sur les échéances et retards non maîtrisés dans la gestion des tontines traditionnelles.',
     architecture: `
@@ -694,6 +698,7 @@ const projectDetails = {
     title: 'Yiyem Ship • E-Commerce & Retail',
     badge: 'E-Commerce & Vente en Ligne',
     bannerIcon: 'fa-solid fa-cart-shopping',
+    image: 'assets/projects/yiyem-ship.jpg',
     summary: 'Plateforme e-commerce moderne de vente en ligne avec catalogue dynamique, panier d\'achat persistant, commandes et tunnel de paiement.',
     problem: 'Offrir une expérience d\'achat ultra-fluide, réactive et sécurisée avec synchronisation en temps réel des stocks et du panier.',
     architecture: `
@@ -712,6 +717,7 @@ const projectDetails = {
     title: 'Managor Pro & ERP Commercial',
     badge: 'ERP & Gestion de Stocks',
     bannerIcon: 'fa-solid fa-boxes-stacked',
+    image: 'assets/projects/managor-pro.jpg',
     summary: 'Solution complète de gestion commerciale, encaissement, stock en temps réel et réapprovisionnement.',
     problem: 'Suivi difficile des stocks critiques, ruptures imprévues et réconciliation manuelle des caisses de vente.',
     architecture: `
@@ -728,6 +734,7 @@ const projectDetails = {
     title: 'DevOps & Conteneurisation Multi-Services',
     badge: 'DevOps & Infrastructure',
     bannerIcon: 'fa-brands fa-docker',
+    image: 'assets/projects/devops-docker.jpg',
     summary: 'Conception d\'environnements de conteneurs légers et reproductibles pour les architectures backend et frontend.',
     problem: 'Disparités entre environnements de développement local et serveurs de staging/production.',
     architecture: `
@@ -757,6 +764,16 @@ function initModals() {
       document.getElementById('modalProjectTitle').textContent = data.title;
       document.getElementById('modalProjectBadge').textContent = data.badge;
       document.getElementById('modalProjectIcon').className = data.bannerIcon;
+      const coverEl = document.getElementById('modalProjectCover');
+      if (coverEl) {
+        if (data.image) {
+          coverEl.src = data.image;
+          coverEl.alt = data.title;
+          coverEl.style.display = 'block';
+        } else {
+          coverEl.style.display = 'none';
+        }
+      }
       document.getElementById('modalProjectSummary').textContent = data.summary;
       document.getElementById('modalProjectProblem').textContent = data.problem;
       document.getElementById('modalProjectArchitecture').innerHTML = data.architecture;
