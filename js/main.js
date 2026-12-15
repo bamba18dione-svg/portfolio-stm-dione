@@ -729,23 +729,6 @@ const projectDetails = {
     `,
     stack: ['PHP OO', 'PostgreSQL', 'MVC Modulaire', 'Bootstrap / CSS', 'SQL Transactions'],
     repo: 'https://github.com/bamba18dione-svg'
-  },
-  dockerlab: {
-    title: 'DevOps & Conteneurisation Multi-Services',
-    badge: 'DevOps & Infrastructure',
-    bannerIcon: 'fa-brands fa-docker',
-    image: 'assets/projects/devops-docker.jpg',
-    summary: 'Conception d\'environnements de conteneurs légers et reproductibles pour les architectures backend et frontend.',
-    problem: 'Disparités entre environnements de développement local et serveurs de staging/production.',
-    architecture: `
-      <ul>
-        <li><strong>Multi-Stage Dockerfiles :</strong> Réduction drastique du poids des images de production.</li>
-        <li><strong>Orchestration Docker Compose :</strong> Isolation des conteneurs PHP-FPM, Nginx, PostgreSQL/MySQL et serveurs Node.</li>
-        <li><strong>Reverse Proxy Nginx :</strong> Routage optimal des flux et sécurisation des en-têtes HTTP.</li>
-      </ul>
-    `,
-    stack: ['Docker', 'Docker Compose', 'Nginx', 'Linux CLI', 'GitLab CI/CD'],
-    repo: 'https://github.com/bamba18dione-svg'
   }
 };
 
