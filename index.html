@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="orange">
+<html lang="fr" data-theme="orange" data-mode="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -62,7 +62,7 @@
           <li><a href="#contact" class="nav-link">Contact</a></li>
           <li class="mobile-only-mode-item">
             <button class="mobile-mode-toggle-btn" id="mobileModeToggleBtn" type="button">
-              <span class="mobile-mode-label"><i class="fa-solid fa-circle-half-stroke"></i> Mode : <strong id="mobileModeText">Sombre</strong></span>
+              <span class="mobile-mode-label"><i class="fa-solid fa-circle-half-stroke"></i> Mode : <strong id="mobileModeText">Clair</strong></span>
               <span class="mobile-mode-action">Basculer</span>
             </button>
           </li>
@@ -87,8 +87,8 @@
         </button>
 
         <!-- Mode Sombre / Clair Toggle Direct -->
-        <button class="icon-btn mode-toggle-btn" id="modeToggleBtn" aria-label="Basculer Mode Clair / Sombre" title="Passer en Mode Clair">
-          <i class="fa-solid fa-sun" id="modeToggleIcon"></i>
+        <button class="icon-btn mode-toggle-btn" id="modeToggleBtn" aria-label="Activer le Mode Sombre" title="Activer le Mode Sombre 🌙">
+          <i class="fa-solid fa-moon" id="modeToggleIcon"></i>
         </button>
 
         <!-- Thème Sélecteur Spectrale -->
@@ -99,10 +99,10 @@
           <div class="theme-menu" id="themeMenu">
             <div class="theme-menu-section-title">MODE D'AFFICHAGE</div>
             <div class="mode-switch-row">
-              <button class="mode-switch-pill active" data-mode-choice="dark" type="button">
+              <button class="mode-switch-pill" data-mode-choice="dark" type="button">
                 <i class="fa-solid fa-moon"></i> Sombre
               </button>
-              <button class="mode-switch-pill" data-mode-choice="light" type="button">
+              <button class="mode-switch-pill active" data-mode-choice="light" type="button">
                 <i class="fa-solid fa-sun"></i> Clair
               </button>
             </div>

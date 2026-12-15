@@ -211,7 +211,7 @@ function initThemeSwitcher(particleSys) {
   const savedTheme = localStorage.getItem('stm_portfolio_theme') || 'orange';
   window.setPortfolioTheme(savedTheme, particleSys);
 
-  const savedMode = localStorage.getItem('stm_portfolio_mode') || 'dark';
+  const savedMode = localStorage.getItem('stm_portfolio_mode_v2') || 'light';
   window.setPortfolioMode(savedMode, false);
 }
 
@@ -220,7 +220,9 @@ window.setPortfolioMode = function (mode, notify = false) {
   const effectiveMode = isLight ? 'light' : 'dark';
   
   document.documentElement.setAttribute('data-mode', effectiveMode);
-  localStorage.setItem('stm_portfolio_mode', effectiveMode);
+  if (notify) {
+    localStorage.setItem('stm_portfolio_mode_v2', effectiveMode);
+  }
 
   // Update Navbar Toggle Icon and Tooltip
   const modeBtn = document.getElementById('modeToggleBtn');
@@ -255,7 +257,7 @@ window.setPortfolioMode = function (mode, notify = false) {
 };
 
 window.togglePortfolioMode = function (notify = true) {
-  const current = document.documentElement.getAttribute('data-mode') || 'dark';
+  const current = document.documentElement.getAttribute('data-mode') || 'light';
   const nextMode = current === 'light' ? 'dark' : 'light';
   window.setPortfolioMode(nextMode, notify);
 };
