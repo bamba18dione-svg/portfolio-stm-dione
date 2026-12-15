@@ -655,7 +655,7 @@ const projectDetails = {
     `,
     stack: ['React', 'Node.js', 'Express', 'JavaScript ES6+', 'API REST', 'Render Cloud'],
     live: 'https://cours-alygne-web.onrender.com/',
-    repo: 'https://github.com/bamba18dione-svg'
+    repo: 'https://github.com/bamba18dione-svg/cours_aligne'
   },
   univrooms: {
     title: 'UnivRooms Enterprise — Réservation de Salles',
@@ -674,7 +674,7 @@ const projectDetails = {
       </ul>
     `,
     stack: ['PHP 8.3', 'Laravel 11', 'Eloquent ORM', 'ULID', 'Queues / Jobs', 'WhatsApp API', 'PHPUnit', 'GitLab CI'],
-    repo: 'https://github.com/bamba18dione-svg'
+    repo: 'https://github.com/bamba18dione-svg/Reservation_salle'
   },
   kaaynatt: {
     title: 'KaaY NaTT — Tontine Digitale Collaborative',
@@ -692,7 +692,7 @@ const projectDetails = {
       </ul>
     `,
     stack: ['JavaScript Moderne', 'Architecture SPA', 'JSON-Server', 'LocalStorage', 'CSS Grid / Flexbox'],
-    repo: 'https://github.com/bamba18dione-svg/Tontine'
+    repo: 'https://github.com/bamba18dione-svg/KaaY-NaTT'
   },
   ecommerce: {
     title: 'Yiyem Ship • E-Commerce & Retail',
@@ -711,7 +711,7 @@ const projectDetails = {
     `,
     stack: ['E-Commerce', 'Full-Stack', 'Panier Réactif', 'API REST', 'Render Cloud', 'Tailwind / CSS3'],
     live: 'https://yiyem-ship-1.onrender.com',
-    repo: 'https://github.com/bamba18dione-svg'
+    repo: 'https://github.com/bamba18dione-svg/YIYEM-SHIP'
   },
   managor: {
     title: 'Managor Pro & ERP Commercial',
@@ -728,7 +728,7 @@ const projectDetails = {
       </ul>
     `,
     stack: ['PHP OO', 'PostgreSQL', 'MVC Modulaire', 'Bootstrap / CSS', 'SQL Transactions'],
-    repo: 'https://github.com/bamba18dione-svg'
+    repo: 'https://github.com/bamba18dione-svg/Manager_Pro'
   }
 };
 
