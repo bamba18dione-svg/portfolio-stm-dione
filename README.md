@@ -1,6 +1,6 @@
-# ⚡ Portfolio d'Ingénierie — Serigne Touba Mbacke Dione (Bamba Dione)
+# ⚡ Portfolio d'Ingénierie — Serigne Touba Mbacke Dione
 
-Portfolio d'élite de calibre **Awwwards / Cyberpunk High-Tech** conçu pour **Serigne Touba Mbacke Dione** (connu sous le nom de **Bamba Dione**), Développeur Full-Stack & Concepteur Logiciel issu d'**Orange Digital Center • Sonatel Academy (Cohorte P8)** à Dakar, Sénégal.
+Portfolio d'élite de calibre **Awwwards / Cyberpunk High-Tech** conçu pour **Serigne Touba Mbacke Dione**, Développeur Full-Stack & Concepteur Logiciel issu d'**Orange Digital Center • Sonatel Academy (Cohorte P8)** à Dakar, Sénégal.
 
 ---
 

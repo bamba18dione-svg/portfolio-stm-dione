@@ -18,10 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. Audio Sound Controls & Ambient Drone
   initAudioEngine();
 
-  // 4. Custom Cyber Cursor (Desktop)
-  initCyberCursor();
-
-  // 5. Typewriter Effect
+  // 4. Typewriter Effect
   initTypewriter();
 
   // 6. Theme Switcher
@@ -52,44 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactActions();
 });
 
-/* ==========================================================================
-   CUSTOM CYBER CURSOR (Desktop)
-   ========================================================================== */
-function initCyberCursor() {
-  if (window.innerWidth < 992) return;
 
-  const cursor = document.createElement('div');
-  cursor.className = 'cyber-cursor';
-  const cursorDot = document.createElement('div');
-  cursorDot.className = 'cyber-cursor-dot';
-
-  document.body.appendChild(cursor);
-  document.body.appendChild(cursorDot);
-
-  let mouseX = -100, mouseY = -100;
-  let cursorX = -100, cursorY = -100;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    cursorDot.style.left = mouseX + 'px';
-    cursorDot.style.top = mouseY + 'px';
-  });
-
-  function renderCursor() {
-    cursorX += (mouseX - cursorX) * 0.18;
-    cursorY += (mouseY - cursorY) * 0.18;
-    cursor.style.left = cursorX + 'px';
-    cursor.style.top = cursorY + 'px';
-    requestAnimationFrame(renderCursor);
-  }
-  requestAnimationFrame(renderCursor);
-
-  document.querySelectorAll('a, button, .tilt-card, .blueprint-tab-btn, input, textarea').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-  });
-}
 
 /* ==========================================================================
    AUDIO ENGINE & AMBIENT DRONE
@@ -151,7 +111,7 @@ function initTypewriter() {
 
   const phrases = [
     'Serigne Touba Mbacke Dione',
-    'Développeur Full-Stack (Bamba Dione)',
+    'Développeur Web & Mobile Full-Stack',
     'Orange Digital Center • Sonatel Academy (P8)',
     'Artisan Clean Architecture & Laravel 11',
     'Concepteur de Systèmes d\'Information Robustes'
@@ -191,34 +151,114 @@ function initTypewriter() {
 }
 
 /* ==========================================================================
-   THEME SWITCHER
+   THEME & MODE SWITCHER (MODE SOMBRE & CLAIR + SPECTRE COULEURS)
    ========================================================================== */
 function initThemeSwitcher(particleSys) {
   const themeToggle = document.getElementById('themeToggleBtn');
   const themeMenu = document.getElementById('themeMenu');
-  if (!themeToggle || !themeMenu) return;
+  const modeBtn = document.getElementById('modeToggleBtn');
+  const mobileModeBtn = document.getElementById('mobileModeToggleBtn');
 
-  themeToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    themeMenu.classList.toggle('show');
+  // 1. Dropdown Palette Menu
+  if (themeToggle && themeMenu) {
+    themeToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      themeMenu.classList.toggle('show');
+    });
+
+    document.addEventListener('click', () => {
+      themeMenu.classList.remove('show');
+    });
+
+    themeMenu.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  }
+
+  // 2. Direct Mode Toggle Button (Navbar)
+  if (modeBtn) {
+    modeBtn.addEventListener('click', () => {
+      window.togglePortfolioMode(true);
+    });
+  }
+
+  // 3. Mobile Drawer Mode Toggle Button
+  if (mobileModeBtn) {
+    mobileModeBtn.addEventListener('click', () => {
+      window.togglePortfolioMode(true);
+    });
+  }
+
+  // 4. Menu Mode Choice Pills (Sombre / Clair)
+  document.querySelectorAll('[data-mode-choice]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetMode = btn.getAttribute('data-mode-choice');
+      window.setPortfolioMode(targetMode, true);
+    });
   });
 
-  document.addEventListener('click', () => {
-    themeMenu.classList.remove('show');
-  });
-
+  // 5. Accent Spectrum Options (Orange, Cyan, Emerald, Purple)
   document.querySelectorAll('.theme-opt').forEach(opt => {
     opt.addEventListener('click', () => {
       const theme = opt.getAttribute('data-theme');
       window.setPortfolioTheme(theme, particleSys);
-      themeMenu.classList.remove('show');
+      if (themeMenu) themeMenu.classList.remove('show');
       showToast(`Spectre visuel activé : ${theme.toUpperCase()} ✨`);
     });
   });
 
-  const saved = localStorage.getItem('stm_portfolio_theme') || 'orange';
-  window.setPortfolioTheme(saved, particleSys);
+  // 6. Initialize Saved Mode & Theme
+  const savedTheme = localStorage.getItem('stm_portfolio_theme') || 'orange';
+  window.setPortfolioTheme(savedTheme, particleSys);
+
+  const savedMode = localStorage.getItem('stm_portfolio_mode') || 'dark';
+  window.setPortfolioMode(savedMode, false);
 }
+
+window.setPortfolioMode = function (mode, notify = false) {
+  const isLight = mode === 'light';
+  const effectiveMode = isLight ? 'light' : 'dark';
+  
+  document.documentElement.setAttribute('data-mode', effectiveMode);
+  localStorage.setItem('stm_portfolio_mode', effectiveMode);
+
+  // Update Navbar Toggle Icon and Tooltip
+  const modeBtn = document.getElementById('modeToggleBtn');
+  const modeIcon = document.getElementById('modeToggleIcon');
+  if (modeIcon) {
+    modeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+  }
+  if (modeBtn) {
+    modeBtn.title = isLight ? 'Activer le Mode Sombre 🌙' : 'Activer le Mode Clair ☀️';
+    modeBtn.setAttribute('aria-label', isLight ? 'Activer le Mode Sombre' : 'Activer le Mode Clair');
+  }
+
+  // Update Theme Menu Pills
+  document.querySelectorAll('[data-mode-choice]').forEach(btn => {
+    const choice = btn.getAttribute('data-mode-choice');
+    btn.classList.toggle('active', choice === effectiveMode);
+  });
+
+  // Update Mobile Drawer Label
+  const mobileModeText = document.getElementById('mobileModeText');
+  if (mobileModeText) {
+    mobileModeText.textContent = isLight ? 'Clair' : 'Sombre';
+  }
+
+  // Audio feedback & Toast if initiated by user
+  if (notify) {
+    if (typeof SoundFX !== 'undefined' && SoundFX.playSuccess) {
+      SoundFX.playSuccess();
+    }
+    showToast(isLight ? 'Mode Clair activé ☀️' : 'Mode Sombre cybernétique activé 🌙');
+  }
+};
+
+window.togglePortfolioMode = function (notify = true) {
+  const current = document.documentElement.getAttribute('data-mode') || 'dark';
+  const nextMode = current === 'light' ? 'dark' : 'light';
+  window.setPortfolioMode(nextMode, notify);
+};
 
 window.setPortfolioTheme = function (theme, particleSys) {
   document.documentElement.setAttribute('data-theme', theme);
@@ -592,6 +632,25 @@ const projectDetails = {
       </ul>
     `,
     stack: ['Laravel 11', 'Blade Templates', 'MySQL', 'JavaScript ES6+', 'CSS3 Design System', 'Leaflet / Cartographie'],
+    live: 'https://signalement-urbain.onrender.com/',
+    repo: 'https://github.com/bamba18dione-svg'
+  },
+  coursalygne: {
+    title: 'Cours Alygne • Plateforme E-Learning',
+    badge: 'EdTech • Node.js & React',
+    bannerIcon: 'fa-solid fa-graduation-cap',
+    summary: 'Plateforme moderne de cours en ligne et de suivi pédagogique réalisée en Full-Stack avec React côté client et Node.js côté serveur.',
+    problem: 'Offrir un espace d\'apprentissage en ligne fluide, rapide et structuré facilitant l\'accès aux formations et le suivi des cours sur tout appareil.',
+    architecture: `
+      <ul>
+        <li><strong>Frontend Réactif (React) :</strong> Architecture modulaire orientée composants réutilisables, gestion d'état fluide et navigation SPA sans rechargement.</li>
+        <li><strong>Backend API REST (Node.js & Express) :</strong> Endpoints structurés pour la gestion des cours, des modules et des utilisateurs avec séparation des responsabilités.</li>
+        <li><strong>Expérience Pédagogique :</strong> Catalogue de formations organisé, recherche rapide et interfaces responsives adaptées au web et au mobile.</li>
+        <li><strong>Déploiement Cloud Continu :</strong> Application déployée et accessible en production sur Render Cloud.</li>
+      </ul>
+    `,
+    stack: ['React', 'Node.js', 'Express', 'JavaScript ES6+', 'API REST', 'Render Cloud'],
+    live: 'https://cours-alygne-web.onrender.com/',
     repo: 'https://github.com/bamba18dione-svg'
   },
   univrooms: {
@@ -628,6 +687,24 @@ const projectDetails = {
     `,
     stack: ['JavaScript Moderne', 'Architecture SPA', 'JSON-Server', 'LocalStorage', 'CSS Grid / Flexbox'],
     repo: 'https://github.com/bamba18dione-svg/Tontine'
+  },
+  ecommerce: {
+    title: 'Yiyem Ship • E-Commerce & Retail',
+    badge: 'E-Commerce & Vente en Ligne',
+    bannerIcon: 'fa-solid fa-cart-shopping',
+    summary: 'Plateforme e-commerce moderne de vente en ligne avec catalogue dynamique, panier d\'achat persistant, commandes et tunnel de paiement.',
+    problem: 'Offrir une expérience d\'achat ultra-fluide, réactive et sécurisée avec synchronisation en temps réel des stocks et du panier.',
+    architecture: `
+      <ul>
+        <li><strong>Gestion du Panier Réactif :</strong> Persistance du panier, mise à jour dynamique des quantités et totaux sans rechargement de page.</li>
+        <li><strong>Catalogue & Filtres Avancés :</strong> Recherche multi-critères, tri par catégories et fiches produits détaillées.</li>
+        <li><strong>Tunnel de Commande (Checkout) :</strong> Validation des étapes de facturation, expédition et confirmation sécurisée.</li>
+        <li><strong>Déploiement Cloud Continu :</strong> Hébergé et déployé en production sur Render Cloud.</li>
+      </ul>
+    `,
+    stack: ['E-Commerce', 'Full-Stack', 'Panier Réactif', 'API REST', 'Render Cloud', 'Tailwind / CSS3'],
+    live: 'https://yiyem-ship-1.onrender.com',
+    repo: 'https://github.com/bamba18dione-svg'
   },
   managor: {
     title: 'Managor Pro & ERP Commercial',
@@ -693,7 +770,17 @@ function initModals() {
 
       const repoBtn = document.getElementById('modalProjectRepo');
       if (repoBtn) {
-        repoBtn.href = data.repo;
+        repoBtn.href = data.repo || '#';
+      }
+
+      const liveBtn = document.getElementById('modalProjectLive');
+      if (liveBtn) {
+        if (data.live) {
+          liveBtn.href = data.live;
+          liveBtn.style.display = 'inline-flex';
+        } else {
+          liveBtn.style.display = 'none';
+        }
       }
 
       pModal.classList.add('show');

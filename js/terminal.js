@@ -93,7 +93,7 @@ class BambaTerminal {
  |_|  |_|____/_/   \\_\\____|_|\\_\\_____| |____/___\\___/|_| \\_|_____|        
       </div>
       <div class="term-text text-muted mb-2">
-        Identifiant : <span class="text-orange">SERIGNE TOUBA MBACKE DIONE (Bamba Dione)</span><br>
+        Identifiant : <span class="text-orange">SERIGNE TOUBA MBACKE DIONE</span><br>
         Plateforme : <span class="text-cyan">Orange Digital Center • Sonatel Academy (Promo 8)</span> • Dakar [14.7167° N, 17.4677° W]<br>
         Tapez <span class="term-cmd-highlight">help</span> pour explorer les commandes système.
       </div>
@@ -156,9 +156,10 @@ class BambaTerminal {
         this.appendOutput(`
           <div class="term-box">
             <p><strong>👤 Nom complet :</strong> Serigne Touba Mbacke Dione</p>
-            <p><strong>🌟 Connu sous :</strong> Bamba Dione / STM Dione</p>
             <p><strong>🎯 Titre :</strong> Développeur Full-Stack & Concepteur Logiciel</p>
-            <p><strong>🏛️ Institution :</strong> Orange Digital Center • Sonatel Academy (Promo 8), Dakar 🇸🇳</p>
+            <p><strong>🏛️ Accélération :</strong> Orange Digital Center • Sonatel Academy (Promo 8), Dakar 🇸🇳</p>
+            <p><strong>🎓 Double Cursus :</strong> 3ème année Informatique de Gestion (ISBD Mermoz) & 3ème année Sciences Éco & Gestion (UCAD FASEG - En pause)</p>
+            <p><strong>📱 Contact direct :</strong> +221 77 490 78 74 (Appels & WhatsApp)</p>
             <p><strong>⚡ Devise :</strong> « Jëf jël ci kanam — L'excellence et la rigueur dans chaque ligne de code »</p>
           </div>
         `);
@@ -284,6 +285,7 @@ trait HasCustomStringId {
       case 'contact':
         this.appendOutput(`
           <div class="term-box">
+            <p><strong>📱 Téléphone / WhatsApp :</strong> <a href="tel:+221774907874" class="term-link">+221 77 490 78 74</a></p>
             <p><strong>📧 Email :</strong> <a href="mailto:bamba18dione@gmail.com" class="term-link">bamba18dione@gmail.com</a></p>
             <p><strong>🐙 GitHub :</strong> <a href="https://github.com/bamba18dione-svg" target="_blank" class="term-link">github.com/bamba18dione-svg</a></p>
             <p><strong>📍 Quartier Général :</strong> Dakar, Sénégal 🇸🇳</p>
@@ -305,6 +307,7 @@ trait HasCustomStringId {
           <div class="term-box term-highlight-box">
             <h4 class="text-orange">🎉 Protocole de Recrutement Activé !</h4>
             <p>Vous êtes sur le point de recruter un ingénieur d'élite : <strong>Serigne Touba Mbacke Dione</strong>.</p>
+            <p>📱 Téléphone / WhatsApp direct : <a href="tel:+221774907874" class="term-link">+221 77 490 78 74</a></p>
             <p>👉 Envoyez votre proposition directement : <a href="mailto:bamba18dione@gmail.com?subject=Recrutement%20Serigne%20Touba%20Mbacke%20Dione" class="term-link">bamba18dione@gmail.com</a></p>
           </div>
         `);
