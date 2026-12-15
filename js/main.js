@@ -623,7 +623,7 @@ const projectDetails = {
     title: 'SunuGox • Signal City Sénégal',
     badge: 'Civic Tech & Smart City',
     bannerIcon: 'fa-solid fa-city',
-    image: 'assets/projects/sunugox.jpg',
+    image: 'assets/projects/sunugox.png',
     summary: 'Dispositif républicain de signalement citoyen et de gouvernance municipale unifiée pour la République du Sénégal.',
     problem: 'Absence de canal unifié et transparent entre les citoyens de Dakar et les services techniques municipaux pour signaler et traiter les défaillances urbaines.',
     architecture: `
@@ -642,7 +642,7 @@ const projectDetails = {
     title: 'Cours Alygne • Plateforme E-Learning',
     badge: 'EdTech • Node.js & React',
     bannerIcon: 'fa-solid fa-graduation-cap',
-    image: 'assets/projects/cours-alygne.jpg',
+    image: 'assets/projects/cours-alygne.png',
     summary: 'Plateforme moderne de cours en ligne et de suivi pédagogique réalisée en Full-Stack avec React côté client et Node.js côté serveur.',
     problem: 'Offrir un espace d\'apprentissage en ligne fluide, rapide et structuré facilitant l\'accès aux formations et le suivi des cours sur tout appareil.',
     architecture: `
@@ -698,7 +698,7 @@ const projectDetails = {
     title: 'Yiyem Ship • E-Commerce & Retail',
     badge: 'E-Commerce & Vente en Ligne',
     bannerIcon: 'fa-solid fa-cart-shopping',
-    image: 'assets/projects/yiyem-ship.jpg',
+    image: 'assets/projects/yiyem-ship.png',
     summary: 'Plateforme e-commerce moderne de vente en ligne avec catalogue dynamique, panier d\'achat persistant, commandes et tunnel de paiement.',
     problem: 'Offrir une expérience d\'achat ultra-fluide, réactive et sécurisée avec synchronisation en temps réel des stocks et du panier.',
     architecture: `
