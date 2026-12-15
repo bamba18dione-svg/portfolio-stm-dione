@@ -661,7 +661,7 @@ const projectDetails = {
     title: 'UnivRooms Enterprise — Réservation de Salles',
     badge: 'Clean Architecture & Laravel',
     bannerIcon: 'fa-solid fa-door-open',
-    image: 'assets/projects/univrooms.jpg',
+    image: 'assets/projects/univrooms.png',
     summary: 'Système robuste de gestion et de réservation de salles universitaires développé selon les plus hauts standards d\'architecture logicielle.',
     problem: 'Éviter impérativement les conflits et chevauchements de réservation en environnement concurrent, avec traçabilité et réactivité en temps réel.',
     architecture: `
@@ -674,6 +674,7 @@ const projectDetails = {
       </ul>
     `,
     stack: ['PHP 8.3', 'Laravel 11', 'Eloquent ORM', 'ULID', 'Queues / Jobs', 'WhatsApp API', 'PHPUnit', 'GitLab CI'],
+    live: 'https://unispace-laravel-reservationsalle.onrender.com',
     repo: 'https://github.com/bamba18dione-svg/Reservation_salle'
   },
   kaaynatt: {
